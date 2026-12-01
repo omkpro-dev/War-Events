@@ -108,7 +108,7 @@ class ScienceTechTests(unittest.TestCase):
         self.assertIn("science", enrich.system_prompt("science").lower())
         self.assertIn("tech", enrich.system_prompt("tech").lower())
         self.assertEqual(enrich.SECTIONS, ("war", "economy", "science", "tech"))
-        self.assertEqual((enrich.SCIENCE_PROMPT_V, enrich.TECH_PROMPT_V), (1, 1))
+        self.assertEqual((enrich.SCIENCE_PROMPT_V, enrich.TECH_PROMPT_V), (2, 2))   # 2: summaries redone after the bad joins
 
     def test_prompts_list_exact_topics_and_score(self):
         import enrich_stories as enrich

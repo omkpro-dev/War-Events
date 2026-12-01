@@ -836,8 +836,10 @@ def carry_ids(stories, previous):
     # Strongest first, so when two new stories both share articles with one old story, the bigger keeps its id.
     for s in sorted(stories, key=lambda s: s["score"], reverse=True):
         votes = Counter(owners[k] for k in ((c.get("o"), c.get("h")) for c in s["coverage"]) if k in owners)
-        for pid, _ in votes.most_common():
-            if pid not in taken:
+        for pid, n in votes.most_common():
+            # at least half of this story's articles must come from the old one, or it is a different story that
+            # only shares an article or two, and taking the id would also take the old story's summary
+            if pid not in taken and n * 2 >= len(s["coverage"]):
                 s["id"] = pid
                 break
         taken.add(s["id"])
