@@ -1,6 +1,7 @@
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -108,7 +109,7 @@ class ScienceTechTests(unittest.TestCase):
         self.assertIn("science", enrich.system_prompt("science").lower())
         self.assertIn("tech", enrich.system_prompt("tech").lower())
         self.assertEqual(enrich.SECTIONS, ("war", "economy", "science", "tech"))
-        self.assertEqual((enrich.SCIENCE_PROMPT_V, enrich.TECH_PROMPT_V), (2, 2))   # 2: summaries redone after the bad joins
+        self.assertEqual((enrich.SCIENCE_PROMPT_V, enrich.TECH_PROMPT_V), (3, 3))   # 2: summaries redone after the bad joins
 
     def test_prompts_list_exact_topics_and_score(self):
         import enrich_stories as enrich
@@ -142,6 +143,20 @@ class ScienceTechTests(unittest.TestCase):
         self.assertTrue(enrich.keep_story({}, "tech"))   # cached before the score existed
         self.assertFalse(enrich.keep_story({}, "science", study=True))   # study waits for its score
         self.assertTrue(enrich.keep_story({"sci": 8}, "science", study=True))
+
+
+class WrittenForOther(unittest.TestCase):
+    def test_summary_redone_when_the_articles_changed(self):
+        import enrich_stories as enrich
+        alaska = {"coverage": [{"h": "7.4 quake strikes Alaska"}, {"h": "Alaska tsunami alert"}, {"h": "Alaska quake"}]}
+        coincidence = {"coverage": [{"h": "Quakes are coincidence"}, {"h": "Quakes not linked"}, {"h": "Alaska quake"}]}
+        entry = {"for": enrich.coverage_heads(alaska)}
+        with mock.patch.object(enrich, "SECTION", "science"):
+            self.assertFalse(enrich.written_for_other(entry, alaska))
+            self.assertTrue(enrich.written_for_other(entry, coincidence))
+            self.assertFalse(enrich.written_for_other({}, coincidence))        # older entries are left alone
+        with mock.patch.object(enrich, "SECTION", "economy"):
+            self.assertFalse(enrich.written_for_other(entry, coincidence))     # Economy and War unchanged
 
 
 if __name__ == "__main__":

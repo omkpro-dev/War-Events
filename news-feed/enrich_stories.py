@@ -23,8 +23,8 @@ PROMPT_V = 12                                        # bump to re-ask Claude for
 ECONOMY_PROMPT_V = 15                                # the same for Economy (its own cache, so War is not re-asked)
 MIN_GEO = int(os.environ.get("MIN_GEO", "7"))       # stories Claude scores below this (0-10) are dropped from the site
 MIN_ECON = int(os.environ.get("MIN_ECON", "7"))     # the same for Economy, on its "econ" score (big international news only)
-SCIENCE_PROMPT_V = 2                                 # Science has its own cache too (2: redo summaries written for wrongly joined stories)
-TECH_PROMPT_V = 2                                    # and so does Tech (2: as Science)
+SCIENCE_PROMPT_V = 3                                 # Science has its own cache too (2, 3: redo summaries written for wrongly joined stories)
+TECH_PROMPT_V = 3                                    # and so does Tech (2, 3: as Science)
 MIN_SCI = int(os.environ.get("MIN_SCI", "6"))       # Science, on its "sci" score (6: an outbreak or earthquake story scores 6 and belongs on the page)
 MIN_TECH = int(os.environ.get("MIN_TECH", "7"))     # Tech, on its "tech" score (big international tech news only)
 MAX_FETCHES = 6                                      # page reads per story, failed ones included (each can take 15 s)
@@ -271,6 +271,20 @@ def prompt_version(section):
     return {"economy": ECONOMY_PROMPT_V, "science": SCIENCE_PROMPT_V, "tech": TECH_PROMPT_V}.get(section, PROMPT_V)
 
 
+def coverage_heads(story):
+    return [c.get("h", "") for c in (story.get("coverage") or [])][:20]
+
+
+def written_for_other(entry, story):
+    """Science and Tech: a summary is redone when most of the articles it was written from are no longer in the
+    story with that id (the story groups changed), so a story never shows another story's summary."""
+    if SECTION not in TOPICS or not isinstance(entry, dict) or not entry.get("for"):
+        return False
+    now = set(coverage_heads(story))
+    was = set(entry["for"])
+    return len(was & now) * 2 < len(was)
+
+
 def keep_story(entry, section, study=False):
     """War drops stories scored under MIN_GEO for how geopolitical they are; Economy, under MIN_ECON for how much
     they are economy news; Science and Tech, under MIN_SCI / MIN_TECH on their own score. A story cached before its score existed counts as 10 until it is re-asked."""
@@ -365,7 +379,7 @@ def main(ask=None, clock=None):
         # Re-ask once for stories cached before the bullet points existed.
         # also redo summaries written without the article text once another outlet's page can be read
         notext = "not available" in cache.get(sid, {}).get("summary", "") and s.get("textUrls")
-        wants = sid not in cache or cache[sid].get("v") != prompt_version(SECTION) or notext
+        wants = sid not in cache or cache[sid].get("v") != prompt_version(SECTION) or notext or written_for_other(cache.get(sid), s)
         if wants and KEY and new < MAX_NEW and not out_of_time and clock() - start >= BUDGET_S:
             out_of_time = True   # the rest wait for the next run; stories already cached still go out
             print("time budget of %.0f s used; no more asks this run" % BUDGET_S)
@@ -375,6 +389,8 @@ def main(ask=None, clock=None):
                 if not answer:
                     print("claude gave no answer for", sid)
                     continue
+                if SECTION in TOPICS:
+                    answer["for"] = coverage_heads(s)   # the articles it was written from (see written_for_other)
                 cache[sid] = answer
                 new += 1
             except Exception as e:
