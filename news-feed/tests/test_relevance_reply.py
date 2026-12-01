@@ -53,6 +53,14 @@ class RelevanceReply(unittest.TestCase):
             self.assertEqual(len(kept), 4)                       # the keyword filter decides for now
             self.assertTrue(any("unreadable" in m and "I cannot decide" in m for m in logs), logs)
 
+    def test_structured_reply(self):
+        for mod in (fetch_science, fetch_tech):
+            kept, _, _, sent = run(mod, '{"keep": [3, 1]}')
+            self.assertEqual(kept, ["Headline number 1", "Headline number 3"], mod.__name__)
+            fmt = sent[0]["output_config"]["format"]
+            self.assertEqual(fmt["type"], "json_schema")
+            self.assertEqual(fmt["schema"]["required"], ["keep"])
+
     def test_room_for_a_full_answer(self):
         for mod in (fetch_science, fetch_tech):
             _, _, _, sent = run(mod, "[]")

@@ -14,7 +14,8 @@ import re
 import urllib.request
 
 MAX_LINES = 220          # newest groups offered per ask (about 6k tokens in)
-MAX_JOIN = 8             # a "story" of more groups than this is a topic, not a story: refused
+MAX_JOIN = 5             # a "story" of more groups than this is a topic, not a story: refused
+CACHE_V = 2              # bump to forget every remembered merge (v1 joined unrelated stories: Haiku wrote prose first)
 CACHE_PAIRS = 3000       # remembered merges (oldest dropped)
 
 INSTRUCTIONS = (
@@ -23,12 +24,21 @@ INSTRUCTIONS = (
     "announcement or incident. Only group lines you are sure are the same story: the same topic, company or "
     "field is NOT enough (two different AI model launches, two different studies on cancer, or two different "
     "earthquakes are different stories).\n\n{lines}\n\n"
-    "Return ONLY a JSON array of groups, each a JSON array of the line numbers of one story with 2 or more lines, "
-    "e.g. [[0, 7], [3, 12, 40]]. Lines with no match are left out. Return [] if none.")
+    "Answer in \"groups\": each group is the line numbers of one story with 2 or more lines. Lines with no match "
+    "are left out; an empty list if none.")
+
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["groups"],
+          "properties": {"groups": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}}}}
 
 
 def parse_groups(txt):
-    """[[int, ...], ...] from Claude's reply; None when the reply holds no list of lists."""
+    """[[int, ...], ...] from Claude's reply ({"groups": ...}, or a bare list of lists); None when there is none."""
+    try:
+        got = json.loads(txt or "")
+        if isinstance(got, dict) and isinstance(got.get("groups"), list):
+            return [g for g in got["groups"] if isinstance(g, list)]
+    except ValueError:
+        pass
     m = re.search(r"\[\s*(\[[\d,\s]*\]\s*,?\s*)*\]", txt or "")
     if not m:
         return None
@@ -43,13 +53,15 @@ def claude_ask(key, model, what, record=None, log=print):
     """An ask(lines) for merge_groups that calls the Messages API; returns None on any failure."""
     def ask(lines):
         prompt = INSTRUCTIONS.format(what=what, lines="\n".join(lines))
-        body = json.dumps({"model": model, "max_tokens": 1500, "thinking": {"type": "disabled"},
-                           "output_config": {"effort": "low"},
+        # Thinking on (adaptive, the default) at medium effort: telling one story from a same-topic neighbour needs
+        # care, and the schema makes the reply exactly {"groups": [...]}.
+        body = json.dumps({"model": model, "max_tokens": 8000,
+                           "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
                            "messages": [{"role": "user", "content": prompt}]}).encode()
         req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
             "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 out = json.loads(r.read())
             if record:
                 record(out)
@@ -97,6 +109,8 @@ def _apply_pairs(groups, pairs):
 def merge_groups(groups, cache, ask, log=lambda m: None):
     """groups: the keyword groups ({"arts", "tokens", "places"}). cache: a dict kept between runs
     ({"pairs": [[key, key], ...], "asked": [key, ...]}), updated in place. ask(lines) -> [[n, ...], ...] or None."""
+    if cache.get("v") != CACHE_V:   # an older version's merges are not trusted
+        cache.clear()
     pairs = [p for p in cache.get("pairs", []) if isinstance(p, list) and len(p) == 2]
     asked = set(cache.get("asked", []))
     groups = _apply_pairs(groups, pairs)
@@ -112,6 +126,9 @@ def merge_groups(groups, cache, ask, log=lambda m: None):
                         and all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n < len(offer) for n in grp)):
                     continue
                 ns = sorted(set(grp))
+                words = [set().union(*offer[n]["tokens"]) for n in ns]
+                if any(not (words[i] & set().union(*(words[:i] + words[i + 1:]))) for i in range(len(ns))):
+                    continue   # a headline sharing no word with the others is a different story: the whole group is refused
                 for n in ns[1:]:
                     pairs.append([lead[ns[0]]["key"], lead[n]["key"]])
                 joined += 1
@@ -119,6 +136,7 @@ def merge_groups(groups, cache, ask, log=lambda m: None):
                 asked.update(a["key"] for a in x["arts"])
             log(f"  same-story check: {joined} groups joined from {len(offer)} headlines")
             groups = _apply_pairs(groups, pairs)
+    cache["v"] = CACHE_V
     cache["pairs"] = pairs[-CACHE_PAIRS:]
     cache["asked"] = list(asked)[-6000:]
     return groups

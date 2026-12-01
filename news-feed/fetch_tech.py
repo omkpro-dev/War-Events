@@ -657,9 +657,19 @@ def relevance_key(title):
     return re.sub(r"[^a-z0-9]", "", (title or "").lower())[:90]
 
 
+KEEP_SCHEMA = {"type": "object", "properties": {"keep": {"type": "array", "items": {"type": "integer"}}},
+               "required": ["keep"], "additionalProperties": False}
+
+
 def picked_numbers(txt):
-    """The numbers in Claude's JSON-array reply. A reply cut off mid-list ("[0, 2, 5") still counts; None when the
-    reply holds no list at all."""
+    """The numbers Claude picked: {"keep": [...]} (the structured reply), else a bare JSON array; a reply cut off
+    mid-list ("[0, 2, 5") still counts; None when the reply holds no list at all."""
+    try:
+        got = json.loads(txt or "")
+        if isinstance(got, dict) and isinstance(got.get("keep"), list):
+            return {n for n in got["keep"] if isinstance(n, int) and not isinstance(n, bool)}
+    except ValueError:
+        pass
     m = re.search(r"\[([\d,\s]*)(\]|$)", txt or "")
     return {int(n) for n in re.findall(r"\d+", m.group(1))} if m else None
 
@@ -679,11 +689,14 @@ def ai_relevant(arts, cache):
             batch = new[start:start + 60]
             lst = "\n".join(f"{n}. {a['title']} ({a['outlet']})" for n, a in enumerate(batch))
             prompt = (f"A news site has a page only about {TOPIC_DEFINITION}\n\nWhich of these headlines belong on that page?\n{lst}\n\n"
-                      "Return ONLY a JSON array of the numbers that belong, e.g. [0, 3]. Return [] if none.")
+                      "Answer with the numbers of the headlines that belong in \"keep\" (an empty list if none).")
             try:
                 body = json.dumps({"model": MODEL, "max_tokens": 1000,
-                                   # simple yes/no task: no thinking and low effort keeps it cheap + fast (as in enrich_stories.py)
-                                   "thinking": {"type": "disabled"}, "output_config": {"effort": "low"},
+                                   # simple yes/no task: no thinking and low effort keeps it cheap + fast. The JSON schema makes
+                                   # the reply exactly {"keep": [numbers]}: without it Haiku explains each headline first and
+                                   # runs out of room before the list (seen in the first live runs).
+                                   "thinking": {"type": "disabled"},
+                                   "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": KEEP_SCHEMA}},
                                    "messages": [{"role": "user", "content": prompt}]}).encode()
                 req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
                     "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})

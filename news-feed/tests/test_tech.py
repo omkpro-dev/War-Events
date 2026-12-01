@@ -92,7 +92,7 @@ class TechNewsTests(unittest.TestCase):
         self.assertEqual(kept, arts)
         self.assertEqual(len(sent), 1)
         self.assertEqual(sent[0]["thinking"], {"type": "disabled"})
-        self.assertEqual(sent[0]["output_config"], {"effort": "low"})
+        self.assertEqual(sent[0]["output_config"]["effort"], "low")
         prompt = sent[0]["messages"][0]["content"]
         self.assertIn("technology", prompt)
         self.assertNotIn("economy", prompt.lower())
