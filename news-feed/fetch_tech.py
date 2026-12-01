@@ -623,6 +623,13 @@ def relevance_key(title):
     return re.sub(r"[^a-z0-9]", "", (title or "").lower())[:90]
 
 
+def picked_numbers(txt):
+    """The numbers in Claude's JSON-array reply. A reply cut off mid-list ("[0, 2, 5") still counts; None when the
+    reply holds no list at all."""
+    m = re.search(r"\[([\d,\s]*)(\]|$)", txt or "")
+    return {int(n) for n in re.findall(r"\d+", m.group(1))} if m else None
+
+
 def ai_relevant(arts, cache):
     """Ask Claude Haiku (no web search) which NEW headlines are really tech news; cached answers are reused.
     Same pattern as fetch_topic_news.ai_keep. Without ANTHROPIC_API_KEY no request is made at all and the
@@ -640,7 +647,7 @@ def ai_relevant(arts, cache):
             prompt = (f"A news site has a page only about {TOPIC_DEFINITION}\n\nWhich of these headlines belong on that page?\n{lst}\n\n"
                       "Return ONLY a JSON array of the numbers that belong, e.g. [0, 3]. Return [] if none.")
             try:
-                body = json.dumps({"model": MODEL, "max_tokens": 400,
+                body = json.dumps({"model": MODEL, "max_tokens": 1000,
                                    # simple yes/no task: no thinking and low effort keeps it cheap + fast (as in enrich_stories.py)
                                    "thinking": {"type": "disabled"}, "output_config": {"effort": "low"},
                                    "messages": [{"role": "user", "content": prompt}]}).encode()
@@ -650,8 +657,9 @@ def ai_relevant(arts, cache):
                     out = json.loads(r.read())
                     usage.record(out)
                 txt = "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text")
-                m = re.search(r"\[[\d,\s]*\]", txt)
-                ok = set(json.loads(m.group(0))) if m else None
+                ok = picked_numbers(txt)
+                if ok is None:
+                    log(f"  AI check reply unreadable ({out.get('stop_reason')}): {txt[:120]!r}; keyword filter decides for now")
             except Exception as ex:
                 log(f"  AI check failed ({str(ex)[:60]}); keyword filter decides for now")
                 ok = None
