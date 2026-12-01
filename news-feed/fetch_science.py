@@ -24,6 +24,7 @@ import outlets as ranking  # noqa: E402  (outlet tiers + per-outlet caps)
 from sourcing import passes_science_rule  # noqa: E402  (3 different outlets, one of them science top tier; sister brands merged)
 from topics import guess_topic  # noqa: E402  (keyword topic until enrich_stories.py writes Claude's)
 from dedupe import same_story, tokens as story_tokens  # noqa: E402
+import story_merge  # noqa: E402  (Claude's same-story check: joins groups of one story worded differently)
 import usage  # noqa: E402  (prints this run's Claude token use and cost to the log)
 
 ROOT = os.path.dirname(HERE)
@@ -31,6 +32,7 @@ OUTPUT = os.environ.get("OUTPUT_PATH") or os.path.join(ROOT, "science_developmen
 UPCOMING = os.path.join(ROOT, "science_upcoming.json")      # the next rocket launches
 STORE = os.path.join(HERE, "science_seen.json")
 RELEVANCE = os.path.join(HERE, "science_relevance.json")   # Haiku's cached yes/no per headline key
+MERGE = os.path.join(HERE, "science_merge.json")          # Claude's same-story answers (story_merge.py), kept between runs
 STUDY_STORE = os.path.join(HERE, "science_studies.json")    # study items seen in the last STUDY_DAYS
 STUDY_CHECK = os.path.join(HERE, "science_study_check.json")   # Haiku's cached "is this a study?" per title
 REMOVE = os.path.join(HERE, "remove.txt")
@@ -77,7 +79,6 @@ RSS_FEEDS = [
     ("Live Science", "https://www.livescience.com/feeds/all"),
     ("Science News", "https://www.sciencenews.org/feed"),
     ("SpaceNews", "https://spacenews.com/feed/"),
-    ("DW", "https://rss.dw.com/rdf/rss-en-sci"),
     ("Sky News", "https://feeds.skynews.com/feeds/rss/technology.xml"),
     # Reuters and AP have no public RSS: via Google News, as are the top-tier titles whose own feeds are unreliable
     ("Reuters", GN.format("reuters.com")),
@@ -92,6 +93,37 @@ RSS_FEEDS = [
     ("Smithsonian", GN.format("smithsonianmag.com")),
     ("CBC News", GN.format("cbc.ca")),
     ("ABC News (Australia)", GN.format("abc.net.au")),
+    # more newsrooms' science coverage and top-tier titles again via Google News, so one story reaches 3 outlets more often (tuned in a free replay: 1 story a day became 6 before the same-story check)
+    ("The Independent", GN.format("independent.co.uk")),
+    ("The Telegraph", GN.format("telegraph.co.uk")),
+    ("NBC News", GN.format("nbcnews.com")),
+    ("CBS News", GN.format("cbsnews.com")),
+    ("USA Today", GN.format("usatoday.com")),
+    ("Los Angeles Times", GN.format("latimes.com")),
+    ("Axios", GN.format("axios.com")),
+    ("The Conversation", GN.format("theconversation.com")),
+    ("Al Jazeera", GN.format("aljazeera.com")),
+    ("France 24", GN.format("france24.com")),
+    ("Euronews", GN.format("euronews.com")),
+    ("DW", GN.format("dw.com")),
+    ("Newsweek", GN.format("newsweek.com")),
+    ("Time", GN.format("time.com")),
+    ("Popular Science", GN.format("popsci.com")),
+    ("Universe Today", GN.format("universetoday.com")),
+    ("South China Morning Post", GN.format("scmp.com")),
+    ("The Times", GN.format("thetimes.com")),
+    ("Sky News", GN.format("news.sky.com")),
+    ("New Scientist", GN.format("newscientist.com")),
+    ("The New York Times", GN.format("nytimes.com")),
+    ("NPR", GN.format("npr.org")),
+    ("Science", GN.format("science.org")),
+    ("STAT", GN.format("statnews.com")),
+    ("Inside Climate News", GN.format("insideclimatenews.org")),
+    ("Carbon Brief", GN.format("carbonbrief.org")),
+    ("Bloomberg", GN.format("bloomberg.com")),
+    ("Financial Times", GN.format("ft.com")),
+    ("The Wall Street Journal", GN.format("wsj.com")),
+    ("Fox News", GN.format("foxnews.com")),
 ]
 GDELT_DOMAINS = ["reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "theguardian.com", "nytimes.com",
                  "nature.com", "science.org", "newscientist.com"]
@@ -117,6 +149,19 @@ OUTLETS = {
     # state media of one government count once (sourcing.STATE_MEDIA)
     "news.cn": "Xinhua", "xinhuanet.com": "Xinhua", "english.news.cn": "Xinhua", "chinadaily.com.cn": "China Daily",
     "cgtn.com": "CGTN", "globaltimes.cn": "Global Times", "tass.com": "TASS",
+    "nbcnews.com": "NBC News",
+    "cbsnews.com": "CBS News",
+    "usatoday.com": "USA Today",
+    "latimes.com": "Los Angeles Times",
+    "axios.com": "Axios",
+    "newsweek.com": "Newsweek",
+    "time.com": "Time",
+    "popsci.com": "Popular Science",
+    "universetoday.com": "Universe Today",
+    "thetimes.com": "The Times",
+    "insideclimatenews.org": "Inside Climate News",
+    "carbonbrief.org": "Carbon Brief",
+    "foxnews.com": "Fox News",
 }
 PRIORITY = ["Nature", "Science", "Reuters", "AP", "New Scientist", "Scientific American", "Quanta", "STAT",
             "The New York Times", "BBC News", "The Guardian", "The Washington Post", "The Economist", "NPR",
@@ -1104,7 +1149,16 @@ def main():
     show_after = now - timedelta(hours=MAX_AGE_HOURS)
     recent = [a for a in kept if parse_time(a["time"]) >= show_after]
     rules = load_remove()
-    stories = [build_story(g, now) for g in cluster(recent)]
+    groups = cluster(recent)
+    merges = load_json(MERGE, {})
+    if not isinstance(merges, dict):
+        merges = {}
+    if ANTHROPIC_KEY:
+        groups = story_merge.merge_groups(groups, merges, story_merge.claude_ask(ANTHROPIC_KEY, MODEL, "science", usage.record, log), log)
+    else:   # no key: remembered merges still apply, nothing new is asked
+        groups = story_merge.merge_groups(groups, merges, lambda lines: None)
+    write_if_changed(MERGE, merges)
+    stories = [build_story(g, now) for g in groups]
     carry_ids(stories, load_json(OUTPUT, []))
     stories = keep(stories, rules)
     # Rank by importance AND freshness: a story's score halves every FRESH_HALF_LIFE hours, so a

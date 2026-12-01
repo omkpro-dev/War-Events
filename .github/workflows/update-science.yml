@@ -12,6 +12,7 @@ on:
       - "news-feed/sourcing.py"
       - "news-feed/outlets.py"
       - "news-feed/topics.py"
+      - "news-feed/story_merge.py"
       - "news-feed/gazetteer.py"
       - ".github/workflows/update-science.yml"
 
@@ -39,7 +40,7 @@ jobs:
           if git ls-remote --exit-code --heads origin science-data >/dev/null 2>&1; then
             git fetch --depth=1 origin science-data
             # One file at a time: a file missing on the branch must not stop the others being restored.
-            for f in science_developments.json science_upcoming.json news-feed/science_seen.json news-feed/science_relevance.json news-feed/science_enrich_cache.json news-feed/science_studies.json news-feed/science_study_check.json; do
+            for f in science_developments.json science_upcoming.json news-feed/science_seen.json news-feed/science_relevance.json news-feed/science_merge.json news-feed/science_enrich_cache.json news-feed/science_studies.json news-feed/science_study_check.json; do
               git checkout FETCH_HEAD -- "$f" 2>/dev/null || true
             done
             git reset -q
@@ -62,7 +63,7 @@ jobs:
       - name: Publish to science-data branch (one commit, no history build-up)
         run: |
           mkdir -p /tmp/pub && cd "$GITHUB_WORKSPACE"
-          for f in science_developments.json science_upcoming.json news-feed/science_seen.json news-feed/science_relevance.json news-feed/science_enrich_cache.json news-feed/science_studies.json news-feed/science_study_check.json; do
+          for f in science_developments.json science_upcoming.json news-feed/science_seen.json news-feed/science_relevance.json news-feed/science_merge.json news-feed/science_enrich_cache.json news-feed/science_studies.json news-feed/science_study_check.json; do
             [ -f "$f" ] && mkdir -p "/tmp/pub/$(dirname "$f")" && cp "$f" "/tmp/pub/$f"
           done
           cd /tmp/pub

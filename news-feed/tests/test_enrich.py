@@ -135,7 +135,8 @@ class ScienceTechTests(unittest.TestCase):
     def test_keep_story_thresholds(self):
         import enrich_stories as enrich
         self.assertTrue(enrich.keep_story({"sci": 7, "v": enrich.prompt_version("science")}, "science"))
-        self.assertFalse(enrich.keep_story({"sci": 6}, "science"))
+        self.assertTrue(enrich.keep_story({"sci": 6}, "science"))   # an outbreak or earthquake story scores 6
+        self.assertFalse(enrich.keep_story({"sci": 5}, "science"))
         self.assertFalse(enrich.keep_story({"tech": 6, "v": enrich.prompt_version("tech")}, "tech"))
         self.assertTrue(enrich.keep_story({"tech": 7}, "tech"))
         self.assertTrue(enrich.keep_story({}, "tech"))   # cached before the score existed

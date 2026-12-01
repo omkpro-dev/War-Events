@@ -13,6 +13,7 @@ on:
       - "news-feed/sourcing.py"
       - "news-feed/outlets.py"
       - "news-feed/topics.py"
+      - "news-feed/story_merge.py"
       - "news-feed/gazetteer.py"
       - ".github/workflows/update-tech.yml"
 
@@ -40,7 +41,7 @@ jobs:
           if git ls-remote --exit-code --heads origin tech-data >/dev/null 2>&1; then
             git fetch --depth=1 origin tech-data
             # One file at a time: a file missing on the branch must not stop the others being restored.
-            for f in tech_developments.json tech_upcoming.json news-feed/tech_seen.json news-feed/tech_relevance.json news-feed/tech_enrich_cache.json; do
+            for f in tech_developments.json tech_upcoming.json news-feed/tech_seen.json news-feed/tech_relevance.json news-feed/tech_merge.json news-feed/tech_enrich_cache.json; do
               git checkout FETCH_HEAD -- "$f" 2>/dev/null || true
             done
             git reset -q
@@ -63,7 +64,7 @@ jobs:
       - name: Publish to tech-data branch (one commit, no history build-up)
         run: |
           mkdir -p /tmp/pub && cd "$GITHUB_WORKSPACE"
-          for f in tech_developments.json tech_upcoming.json news-feed/tech_seen.json news-feed/tech_relevance.json news-feed/tech_enrich_cache.json; do
+          for f in tech_developments.json tech_upcoming.json news-feed/tech_seen.json news-feed/tech_relevance.json news-feed/tech_merge.json news-feed/tech_enrich_cache.json; do
             [ -f "$f" ] && mkdir -p "/tmp/pub/$(dirname "$f")" && cp "$f" "/tmp/pub/$f"
           done
           cd /tmp/pub

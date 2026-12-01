@@ -29,6 +29,7 @@ from gazetteer import PLACES, article_place, country_of, institution_place, loca
 import outlets as ranking  # noqa: E402  (outlet tiers + per-outlet caps; TECH_TIER1 is this section's top tier)
 from sourcing import passes_tech_rule  # noqa: E402  (3 different outlets, one of them top tier; sister brands merged)
 import topics  # noqa: E402  (TECH_TOPICS and the keyword guess_topic fallback)
+import story_merge  # noqa: E402  (Claude's same-story check: joins groups of one story worded differently)
 import usage  # noqa: E402  (prints this run's Claude token use and cost to the log)
 
 ROOT = os.path.dirname(HERE)
@@ -37,6 +38,7 @@ UPCOMING = os.path.join(ROOT, "tech_upcoming.json")        # the "Coming up" car
 EVENTS = os.path.join(HERE, "tech_events.json")            # hand-kept big tech events (confirmed dates only)
 STORE = os.path.join(HERE, "tech_seen.json")
 RELEVANCE = os.path.join(HERE, "tech_relevance.json")      # Haiku's cached yes/no per headline key
+MERGE = os.path.join(HERE, "tech_merge.json")          # Claude's same-story answers (story_merge.py), kept between runs
 REMOVE = os.path.join(HERE, "remove.txt")
 
 # ---- tuning ----
@@ -82,14 +84,12 @@ RSS_FEEDS = [
     ("Rest of World", "https://restofworld.org/feed/latest"),
     # specialist outlets (not top tier: they count towards the 3 outlets, a top-tier one is still needed)
     ("Engadget", "https://www.engadget.com/rss.xml"),
-    ("Gizmodo", "https://gizmodo.com/rss"),
     ("9to5Mac", "https://9to5mac.com/feed/"),
     ("9to5Google", "https://9to5google.com/feed/"),
     ("ZDNET", "https://www.zdnet.com/news/rss.xml"),
     ("CNET", "https://www.cnet.com/rss/news/"),
     ("The Register", "https://www.theregister.com/headlines.atom"),
     ("Tom's Hardware", "https://www.tomshardware.com/feeds/all"),
-    ("VentureBeat", "https://venturebeat.com/feed/"),
     ("BleepingComputer", "https://www.bleepingcomputer.com/feed/"),     # security
     ("The Record", "https://therecord.media/feed"),                     # security
     ("SpaceNews", "https://spacenews.com/feed/"),                       # space companies
@@ -109,6 +109,32 @@ RSS_FEEDS = [
     ("The Korea Herald", GN.format("koreaherald.com")),
     ("Focus Taiwan", GN.format("focustaiwan.tw")),
     ("Taipei Times", GN.format("taipeitimes.com")),
+    # more newsrooms' tech coverage, and the outlets whose own feeds block or rate-limit bots, via Google News
+    ("Axios", GN.format("axios.com")),
+    ("Business Insider", GN.format("businessinsider.com")),
+    ("Fortune", GN.format("fortune.com")),
+    ("CNN", GN.format("cnn.com")),
+    ("NBC News", GN.format("nbcnews.com")),
+    ("CBS News", GN.format("cbsnews.com")),
+    ("The Independent", GN.format("independent.co.uk")),
+    ("Al Jazeera", GN.format("aljazeera.com")),
+    ("Euronews", GN.format("euronews.com")),
+    ("Semafor", GN.format("semafor.com")),
+    ("Forbes", GN.format("forbes.com")),
+    ("MacRumors", GN.format("macrumors.com")),
+    ("Android Authority", GN.format("androidauthority.com")),
+    ("SiliconANGLE", GN.format("siliconangle.com")),
+    ("TechRadar", GN.format("techradar.com")),
+    ("The New York Times", GN.format("nytimes.com")),
+    ("The Wall Street Journal", GN.format("wsj.com")),
+    ("The Washington Post", GN.format("washingtonpost.com")),
+    ("The Verge", GN.format("theverge.com")),
+    ("Wired", GN.format("wired.com")),
+    ("TechCrunch", GN.format("techcrunch.com")),
+    ("VentureBeat", GN.format("venturebeat.com")),
+    ("Gizmodo", GN.format("gizmodo.com")),
+    ("DW", GN.format("dw.com")),
+    ("The Telegraph", GN.format("telegraph.co.uk")),
 ]
 GDELT_DOMAINS = ["reuters.com", "apnews.com", "ft.com", "bloomberg.com", "bbc.com", "bbc.co.uk", "theverge.com",
                  "wired.com", "arstechnica.com", "techcrunch.com"]
@@ -134,6 +160,14 @@ OUTLETS = {
     "euronews.com": "Euronews", "theinformation.com": "The Information", "semafor.com": "Semafor",
     "news.cn": "Xinhua", "xinhuanet.com": "Xinhua", "english.news.cn": "Xinhua", "chinadaily.com.cn": "China Daily",
     "cgtn.com": "CGTN", "globaltimes.cn": "Global Times", "tass.com": "TASS", "rt.com": "RT",
+    "nbcnews.com": "NBC News",
+    "cbsnews.com": "CBS News",
+    "independent.co.uk": "The Independent",
+    "macrumors.com": "MacRumors",
+    "androidauthority.com": "Android Authority",
+    "siliconangle.com": "SiliconANGLE",
+    "techradar.com": "TechRadar",
+    "telegraph.co.uk": "The Telegraph",
 }
 # Lead article order within a tier (the outlet named on a story is the one its Source link opens).
 PRIORITY = ["Reuters", "AP", "Bloomberg", "Financial Times", "The Wall Street Journal", "The New York Times",
@@ -1087,7 +1121,16 @@ def main():
     show_after = now - timedelta(hours=MAX_AGE_HOURS)
     recent = [a for a in kept if parse_time(a["time"]) >= show_after]
     rules = load_remove()
-    stories = [build_story(g, now) for g in cluster(recent)]
+    groups = cluster(recent)
+    merges = load_json(MERGE, {})
+    if not isinstance(merges, dict):
+        merges = {}
+    if ANTHROPIC_KEY:
+        groups = story_merge.merge_groups(groups, merges, story_merge.claude_ask(ANTHROPIC_KEY, MODEL, "technology", usage.record, log), log)
+    else:   # no key: remembered merges still apply, nothing new is asked
+        groups = story_merge.merge_groups(groups, merges, lambda lines: None)
+    write_if_changed(MERGE, merges)
+    stories = [build_story(g, now) for g in groups]
     carry_ids(stories, load_json(OUTPUT, []))
     stories = keep(stories, rules)
     # Rank by importance AND freshness: a story's score halves every FRESH_HALF_LIFE hours.
