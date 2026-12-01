@@ -77,3 +77,44 @@ class EconomyNeedsABigNewsroom(unittest.TestCase):
     def test_state_media_still_count_once(self):
         from sourcing import passes_economy_rule
         self.assertFalse(passes_economy_rule(["Reuters", "Xinhua", "China Daily"]))
+
+
+class ScienceAndTechRules(unittest.TestCase):
+    def test_science_rule_needs_three_outlets_and_a_top_tier(self):
+        from sourcing import passes_science_rule
+        self.assertFalse(passes_science_rule(["Nature", "New Scientist"]))
+        self.assertFalse(passes_science_rule(["Phys.org", "ScienceAlert", "Space.com"]))  # none top tier
+        self.assertTrue(passes_science_rule(["Nature", "Phys.org", "Space.com"]))
+
+    def test_tech_rule_needs_three_outlets_and_a_top_tier(self):
+        from sourcing import passes_tech_rule
+        self.assertFalse(passes_tech_rule(["The Verge", "The Verge"]))
+        self.assertFalse(passes_tech_rule(["Engadget", "9to5Mac", "Gizmodo"]))  # none top tier
+        self.assertTrue(passes_tech_rule(["Reuters", "Engadget", "9to5Mac"]))
+
+    def test_tier_sets(self):
+        import outlets
+        for n in ("Nature", "Science", "New Scientist", "Quanta", "STAT", "AP", "Reuters"):
+            self.assertIn(n, outlets.SCIENCE_TIER1)
+        for n in ("Phys.org", "ScienceAlert", "Space.com"):
+            self.assertNotIn(n, outlets.SCIENCE_TIER1)
+        for n in ("The Verge", "Wired", "Ars Technica", "TechCrunch", "CNBC", "AP"):
+            self.assertIn(n, outlets.TECH_TIER1)
+        for n in ("Engadget", "9to5Mac"):
+            self.assertNotIn(n, outlets.TECH_TIER1)
+
+
+class SisterBrandsCountOnce(unittest.TestCase):
+    def test_same_company_outlets_are_one_family(self):
+        from sourcing import passes_science_rule, passes_tech_rule
+        self.assertEqual(outlet_family("Live Science"), outlet_family("Space.com"))
+        self.assertEqual(outlet_family("Tom's Hardware"), outlet_family("Space.com"))
+        self.assertEqual(outlet_family("Scientific American"), outlet_family("Nature"))
+        self.assertEqual(outlet_family("9to5Google"), outlet_family("9to5Mac"))
+        self.assertEqual(outlet_family("ZDNET"), outlet_family("CNET"))
+        self.assertEqual(outlet_family("Ars Technica"), outlet_family("Wired"))
+        self.assertFalse(passes_science_rule(["Nature", "Space.com", "Live Science"]))   # two companies
+        self.assertFalse(passes_science_rule(["Nature", "Scientific American", "Phys.org"]))
+        self.assertTrue(passes_science_rule(["Nature", "Space.com", "Phys.org"]))
+        self.assertFalse(passes_tech_rule(["Reuters", "9to5Mac", "9to5Google"]))
+        self.assertTrue(passes_tech_rule(["Reuters", "9to5Mac", "Engadget"]))

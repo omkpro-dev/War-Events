@@ -128,6 +128,40 @@ class MainTests(unittest.TestCase):
         with open(self.stories_path) as f:
             self.assertEqual(f.read(), before)
 
+    # 6. science / tech topics
+    def test_topic_falls_back_to_keywords(self):
+        # Claude unavailable (no key, so no asks): main() still writes a topic from the keyword guess
+        from topics import TECH_TOPICS
+        self.write([{"id": "a", "headline": "Nvidia unveils a new AI chip", "place": "UNITED STATES", "body": ""},
+                    {"id": "b", "headline": "Something unrelated entirely", "place": "JAPAN", "body": ""}], {})
+        out = self.run_main(section="tech", key="", ask=lambda s: self.fail("no key: must not ask"))
+        self.assertEqual(len(out), 2)
+        for s in out:
+            self.assertIn(s["topic"], TECH_TOPICS)
+        # same when the ask itself returns nothing
+        self.write([{"id": "a", "headline": "Nvidia unveils a new AI chip", "place": "UNITED STATES", "body": ""}], {})
+        out = self.run_main(section="tech", ask=lambda s: None)
+        self.assertEqual([s["topic"] in TECH_TOPICS for s in out], [True])
+
+    def test_science_study_gets_topic_from_claude(self):
+        r = en.parse_reply(json.dumps({"headline": "A neutral headline for the study", "summary": "S", "sci": 9,
+                                       "topic": "Climate", "country": "GB"}), "science")
+        self.write([{"id": "s", "kind": "study", "headline": "Study", "place": "", "body": "", "outlets": ["Nature"]}], {"s": r})
+        out = self.run_main(section="science", key="")
+        self.assertEqual([(s["id"], s["topic"], s["place"]) for s in out], [("s", "Climate", "UNITED KINGDOM")])
+
+    def test_war_and_economy_get_no_topic(self):
+        self.write([{"id": "p", "headline": "Placed", "place": "JAPAN", "body": ""}], {"p": entry()})
+        out = self.run_main(section="economy", key="")
+        self.assertNotIn("topic", out[0])
+
+    def test_science_and_tech_keep_placeless_stories(self):
+        for sec, key in (("science", "sci"), ("tech", "tech")):
+            e = en.parse_reply(json.dumps({"headline": "A neutral headline for the story", "summary": "S", key: 9}), sec)
+            self.write([{"id": "n", "headline": "No place", "place": "", "body": ""}], {"n": e})
+            out = self.run_main(section=sec, ask=lambda s: self.fail("cached: must not ask"))
+            self.assertEqual([(s["id"], s["place"]) for s in out], [("n", "")])
+
 
 if __name__ == "__main__":
     unittest.main()

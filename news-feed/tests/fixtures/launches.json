@@ -1,0 +1,113 @@
+{
+ "count": 9,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "id": "a1f0c6d2-0001-4000-8000-000000000001",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0001-4000-8000-000000000001/",
+   "name": "Falcon 9 Block 5 | Starlink Group 12-7",
+   "net": "2026-12-03T04:10:00Z",
+   "net_precision": {"id": 0, "name": "Minute", "abbrev": "MIN", "description": "The launch time is known to the minute."},
+   "status": {"id": 1, "name": "Go for Launch", "abbrev": "Go"},
+   "rocket": {"id": 9001, "configuration": {"id": 164, "name": "Falcon 9", "full_name": "Falcon 9 Block 5"}},
+   "mission": {"id": 7001, "name": "Starlink Group 12-7", "type": "Communications"},
+   "pad": {"id": 80, "name": "Space Launch Complex 40", "location": {"id": 12, "name": "Cape Canaveral SFS, FL, USA"}},
+   "infoURLs": [{"url": "https://www.spacex.com/launches/sl-12-7"}]
+  },
+  {
+   "id": "a1f0c6d2-0002-4000-8000-000000000002",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0002-4000-8000-000000000002/",
+   "name": "Long March 5 | Chang'e 7",
+   "net": "2026-11-30T09:00:00Z",
+   "status": {"id": 3, "name": "Launch Successful", "abbrev": "Success"},
+   "rocket": {"id": 9002, "configuration": {"id": 70, "name": "Long March 5"}},
+   "mission": {"id": 7002, "name": "Chang'e 7", "type": "Planetary Science"},
+   "pad": {"id": 81, "name": "Wenchang Space Launch Site LC-101", "location": {"id": 13, "name": "Wenchang Space Launch Site, People's Republic of China"}}
+  },
+  {
+   "id": "a1f0c6d2-0003-4000-8000-000000000003",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0003-4000-8000-000000000003/",
+   "name": "Ariane 6 | Galileo L14",
+   "net": "2026-12-10T21:30:00Z",
+   "status": {"id": 2, "name": "To Be Determined", "abbrev": "TBD"},
+   "rocket": {"id": 9003, "configuration": {"id": 300, "name": "Ariane 6", "full_name": "Ariane 62"}},
+   "mission": {"id": 7003, "name": "Galileo L14", "type": "Navigation", "infoURLs": [{"url": "https://www.esa.int/galileo-l14"}], "vidURLs": []},
+   "pad": {"id": 82, "name": "Ensemble de Lancement Ariane 4", "location": {"id": 14, "name": "Guiana Space Centre, French Guiana"}}
+  },
+  {
+   "id": "a1f0c6d2-0004-4000-8000-000000000004",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0004-4000-8000-000000000004/",
+   "name": "SLS Block 1 | Artemis III",
+   "net": "2026-12-01T18:00:00Z",
+   "status": {"id": 8, "name": "To Be Confirmed", "abbrev": "TBC"},
+   "rocket": {"id": 9004, "configuration": {"id": 143, "name": "Space Launch System"}},
+   "mission": {"id": 7004, "name": "Artemis III", "type": "Human Exploration"},
+   "pad": {"id": 87, "name": "Launch Complex 39B", "location": {"id": 27, "name": "Kennedy Space Center, FL, USA"}},
+   "vidURLs": [{"url": "https://www.youtube.com/watch?v=artemis3"}]
+  },
+  {
+   "id": "a1f0c6d2-0005-4000-8000-000000000005",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0005-4000-8000-000000000005/",
+   "name": "Electron | Rocket Lab Mission 71",
+   "net": "2026-12-05T02:00:00Z",
+   "status": {"id": 1, "name": "Go for Launch", "abbrev": "Go"},
+   "rocket": {"id": 9005, "configuration": {"id": 26, "name": "Electron"}},
+   "mission": null,
+   "pad": {"id": 83, "name": "Rocket Lab Launch Complex 1A", "location": {"id": 10, "name": "Onenui Station, Mahia Peninsula, New Zealand"}}
+  },
+  {
+   "id": "a1f0c6d2-0006-4000-8000-000000000006",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0006-4000-8000-000000000006/",
+   "name": "Soyuz 2.1a | Progress MS-33",
+   "net": "2026-12-08T11:45:00Z",
+   "status": {"id": 1, "name": "Go for Launch", "abbrev": "Go"},
+   "rocket": {"id": 9006, "configuration": {"id": 2, "name": "Soyuz 2.1a"}},
+   "mission": {"id": 7006, "name": "Progress MS-33", "type": "Resupply"},
+   "pad": {"id": 84, "name": "31/6", "location": {"id": 15, "name": "Baikonur Cosmodrome, Republic of Kazakhstan"}},
+   "infoURLs": [{"url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0006-4000-8000-000000000006/"}],
+   "vidURLs": []
+  },
+  {
+   "id": "a1f0c6d2-0007-4000-8000-000000000007",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0007-4000-8000-000000000007/",
+   "name": "H3 | HTV-X2",
+   "net": "2026-12-14T00:30:00Z",
+   "status": {"id": 2, "name": "To Be Determined", "abbrev": "TBD"},
+   "rocket": {"id": 9007, "configuration": {"id": 400, "name": "H3"}},
+   "mission": {"id": 7007, "name": "HTV-X2", "type": "Resupply"},
+   "pad": {"id": 85, "name": "Yoshinobu Launch Complex", "location": {"id": 16, "name": "Tanegashima Space Center, Japan"}}
+  },
+  {
+   "id": "a1f0c6d2-0008-4000-8000-000000000008",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0008-4000-8000-000000000008/",
+   "name": "PSLV | Unknown Payload",
+   "net": null,
+   "status": {"id": 2, "name": "To Be Determined", "abbrev": "TBD"},
+   "rocket": {"id": 9008, "configuration": {"id": 14, "name": "PSLV"}},
+   "mission": {"id": 7008, "name": "Unknown Payload"},
+   "pad": {"id": 86, "name": "First Launch Pad", "location": {"id": 17, "name": "Satish Dhawan Space Centre, India"}}
+  },
+  {
+   "id": "a1f0c6d2-0009-4000-8000-000000000009",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0009-4000-8000-000000000009/",
+   "name": "Starship | Flight 14",
+   "net": "2026-12-20T13:00:00Z",
+   "status": {"id": 2, "name": "To Be Determined", "abbrev": "TBD"},
+   "rocket": {"id": 9009, "configuration": {"id": 464, "name": "Starship"}},
+   "mission": {"id": 7009, "name": "Flight 14", "type": "Test Flight"},
+   "pad": {"id": 188, "name": "Orbital Launch Mount A", "location": {"id": 143, "name": "SpaceX Starbase, TX, USA"}}
+  },
+  {
+   "id": "a1f0c6d2-0010-4000-8000-000000000010",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/a1f0c6d2-0010-4000-8000-000000000010/",
+   "name": "Vulcan VC4S | USSF-87",
+   "net": "2026-12-02T12:00:00Z",
+   "net_precision": {"id": 4, "name": "Month", "abbrev": "MON", "description": "The launch time is known to the month."},
+   "status": {"id": 2, "name": "To Be Determined", "abbrev": "TBD"},
+   "rocket": {"id": 9010, "configuration": {"id": 500, "name": "Vulcan"}},
+   "mission": {"id": 7010, "name": "USSF-87", "type": "Government/Top Secret"},
+   "pad": {"id": 89, "name": "Space Launch Complex 41", "location": {"id": 12, "name": "Cape Canaveral SFS, FL, USA"}}
+  }
+ ]
+}

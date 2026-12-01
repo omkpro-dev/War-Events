@@ -9,10 +9,11 @@ import html, json, os, re, tempfile, time, urllib.request
 import sourcing
 from gazetteer import place_for_iso2
 import usage   # prints this run's token use and cost to the log
+from topics import SCIENCE_TOPICS, TECH_TOPICS, guess_topic
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORIES = os.path.join(ROOT, os.environ.get("OUTPUT_PATH", "key_developments.json"))
-SECTION = os.environ.get("SECTION", "war")           # "war" or "economy": picks the instructions and the filters
+SECTION = os.environ.get("SECTION", "war")           # "war", "economy", "science" or "tech": picks the instructions and the filters
 CACHE = os.environ.get("ENRICH_CACHE_PATH") or os.path.join(ROOT, "news-feed", "enrich_cache.json")
 KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
@@ -22,8 +23,14 @@ PROMPT_V = 12                                        # bump to re-ask Claude for
 ECONOMY_PROMPT_V = 15                                # the same for Economy (its own cache, so War is not re-asked)
 MIN_GEO = int(os.environ.get("MIN_GEO", "7"))       # stories Claude scores below this (0-10) are dropped from the site
 MIN_ECON = int(os.environ.get("MIN_ECON", "7"))     # the same for Economy, on its "econ" score (big international news only)
+SCIENCE_PROMPT_V = 1                                 # Science has its own cache too
+TECH_PROMPT_V = 1                                    # and so does Tech
+MIN_SCI = int(os.environ.get("MIN_SCI", "7"))       # Science, on its "sci" score (big international science news only)
+MIN_TECH = int(os.environ.get("MIN_TECH", "7"))     # Tech, on its "tech" score (big international tech news only)
 MAX_FETCHES = 6                                      # page reads per story, failed ones included (each can take 15 s)
-SECTIONS = ("war", "economy")
+SECTIONS = ("war", "economy", "science", "tech")
+TOPICS = {"science": SCIENCE_TOPICS, "tech": TECH_TOPICS}   # fixed lists the app filters by
+SCORE_KEYS = {"war": "geo", "economy": "econ", "science": "sci", "tech": "tech"}
 UA = {"User-Agent": "Mozilla/5.0 (WarEvents enrich bot)"}
 
 # Fixed instructions go in the (cached) system prompt and the story in the user turn, so every call
@@ -89,8 +96,48 @@ ECONOMY_JSON = """Return ONLY a JSON object, no prose, with:
   RULE: name every country you list (by country, people or capital) in the "summary" or in an "impact_points" line. Use up to 4 impact_points so the wider effects are covered. The EU as a bloc uses the code "EU"; name "the EU" in the summary.
 """
 
+
+def _section_intro(editor, subject):
+    return ("You are a %s news editor for the site War Events. War Events is an aggregator: it does not republish articles. It writes its own short summary of a story that several outlets cover, and the reader can click through to the articles.\n\n"
+            "You are given the story's headline and the text of up to three articles from different outlets, then the other outlets' headlines. Write ONE summary of the story from all the article texts you are given, combining what they report. Never copy any one outlet's structure or wording. If no text is given, work from the headlines and never mention to readers that text was unavailable.\n\n"
+            "Your section covers %s.\n\n") % (editor, subject)
+
+
+SCIENCE_INTRO = _section_intro("science", "international science news: discoveries, studies and missions that researchers and curious readers around the world care about")
+TECH_INTRO = _section_intro("technology", "international technology news: AI, chips, phones, cybersecurity, space companies and the big technology companies")
+
+
+def _section_json(key, what, scale, topics, noun):
+    return """Return ONLY a JSON object, no prose, with:
+- "headline": your own headline for this story: accurate, neutral and specific, max 15 words, sentence case, no quotation marks, no clickbait, and not any original headline's wording.
+- "summary": 50 to 100 plain words in one or two short paragraphs separated by a blank line: what happened, who is involved or affected, and why it matters, in your own words. Neutral and factual, no speculation beyond the reporting.
+- "points": always an empty list [].
+- "impact_points": exactly 2 sentences on who is affected and how. Each begins with the main country, group, company or field affected, then what happens to it. Plain English, max 20 words each, grounded in the reporting.
+- "%s": integer 0-10, how important this is as international %s news. %s
+- "topic": exactly one of %s. Pick the one that fits the story best; "Other" only when none fits.
+- "country": the ISO 3166-1 alpha-2 uppercase code of the country the story is mainly about. When no place is given, use the country of the institution, company, agency or lab named (NASA -> US, University of Cambridge -> GB). Use "EU" for EU institutions. Use null if it is genuinely global.
+- "actors": the countries involved in or affected by THIS story, worked out from what the articles actually say.
+  Step 1, WHO: every country directly involved (where the research, launch, company or regulator is based, and any country the articles say is clearly affected). At least 1; max 6; most affected first.
+  Step 2, WHY: for each country write one short reason (max 12 words) from the articles: what this story means for that country.
+  Step 3, SCORE: from that reason, an integer from -5 to +5 for the effect on that country: -5 severe harm, -3 clear setback, -1 slightly worse off, 0 ONLY if genuinely balanced or not really affected, +1 slightly better off, +3 clear gain, +5 major benefit. Judge each country from ITS OWN point of view. Do not default to 0.
+  Format: {"code": ISO 3166-1 alpha-2 uppercase, "why": "...", "score": -5..5}
+  RULE: name every country you list (by country, people or capital) in the "summary" or in an "impact_points" line. The EU as a bloc uses the code "EU"; name "the EU" in the summary.
+""" % (key, noun, what + " " + scale, ", ".join('"%s"' % t for t in topics))
+
+
+SCIENCE_JSON = _section_json(
+    "sci", "science",
+    "8-10 = a major discovery, a peer-reviewed study with wide results, or a mission milestone that scientists and readers in many countries follow (a space agency launch or landing, a new vaccine or treatment result, a climate or physics finding, a big fossil or species discovery). 5-7 = a solid study or mission with a clear result but a narrower audience. 0-4 = health or diet tips, lifestyle and wellness pieces, product reviews and deals, opinion, press-release puffery, local or personal stories, politics or business with no science finding. Judge the substance, not the keywords.",
+    SCIENCE_TOPICS, "science")
+TECH_JSON = _section_json(
+    "tech", "technology",
+    "8-10 = global technology news: a major AI model or policy move, a chip or semiconductor development, a big phone or platform launch from a leading maker, a significant cyberattack or security flaw, a space company milestone, or a big deal, fine or failure at a leading technology company. 5-7 = a clear product or company development with a narrower audience. 0-4 = product reviews, deals and discounts, how-to guides, rumours and leaks, opinion, minor app updates, personal gadgets, finance tips. Judge the substance, not the keywords.",
+    TECH_TOPICS, "tech")
+
 SYSTEM = WAR_INTRO + WRITING_RULES + WAR_JSON
 ECONOMY_SYSTEM = ECONOMY_INTRO + WRITING_RULES + ECONOMY_JSON
+SCIENCE_SYSTEM = SCIENCE_INTRO + WRITING_RULES + SCIENCE_JSON
+TECH_SYSTEM = TECH_INTRO + WRITING_RULES + TECH_JSON
 
 
 def check_section(section):
@@ -100,7 +147,7 @@ def check_section(section):
 
 def system_prompt(section):
     check_section(section)
-    return ECONOMY_SYSTEM if section == "economy" else SYSTEM
+    return {"economy": ECONOMY_SYSTEM, "science": SCIENCE_SYSTEM, "tech": TECH_SYSTEM}.get(section, SYSTEM)
 
 
 def story_texts(story, fetch=None):
@@ -182,6 +229,13 @@ def parse_reply(text, section):
         econ = max(0, min(10, int(data.get("econ", 10))))
     except Exception:
         econ = 10
+    score = None
+    if section in TOPICS:
+        key = SCORE_KEYS[section]
+        try:
+            score = max(0, min(10, int(data.get(key, 10))))
+        except Exception:
+            score = 10
     sev = data.get("severity")
     severity = sev if isinstance(sev, int) and not isinstance(sev, bool) and 1 <= sev <= 5 else None
     country = str(data.get("country") or "").strip().upper()
@@ -191,9 +245,14 @@ def parse_reply(text, section):
             return []
         out = [re.sub(r"^[\s\-\u2022*]+", "", str(x)).strip() for x in v]
         return [x for x in out if x][:n]
-    return {"v": prompt_version(section), "econ": econ, "headline": re.sub(r"\s+", " ", str(data.get("headline", ""))).strip().strip("\"\u201c\u201d"), "summary": str(data.get("summary", "")).strip(), "actors": actors, "geo": geo, "severity": severity,
+    out = {"v": prompt_version(section), "econ": econ, "headline": re.sub(r"\s+", " ", str(data.get("headline", ""))).strip().strip("\"\u201c\u201d"), "summary": str(data.get("summary", "")).strip(), "actors": actors, "geo": geo, "severity": severity,
             "points": bullets(data.get("points"), 3), "impact_points": bullets(data.get("impact_points"), 4),
             "country": country}
+    if section in TOPICS:
+        out[SCORE_KEYS[section]] = score
+        topic = str(data.get("topic") or "").strip()
+        out["topic"] = topic if topic in TOPICS[section] else guess_topic(section, out["headline"], out["summary"])
+    return out
 
 
 MAX_STUDIES_SHOWN = 5   # Economy shows at most this many studies, newest first, among those that passed the score
@@ -209,17 +268,21 @@ def cap_studies(stories):
 
 def prompt_version(section):
     check_section(section)
-    return ECONOMY_PROMPT_V if section == "economy" else PROMPT_V
+    return {"economy": ECONOMY_PROMPT_V, "science": SCIENCE_PROMPT_V, "tech": TECH_PROMPT_V}.get(section, PROMPT_V)
 
 
 def keep_story(entry, section, study=False):
     """War drops stories scored under MIN_GEO for how geopolitical they are; Economy, under MIN_ECON for how much
-    they are economy news. A story cached before its score existed counts as 10 until it is re-asked."""
+    they are economy news; Science and Tech, under MIN_SCI / MIN_TECH on their own score. A story cached before its score existed counts as 10 until it is re-asked."""
     check_section(section)
-    if study and "econ" not in entry:
+    if study and ("econ" if section in ("war", "economy") else SCORE_KEYS[section]) not in entry:
         return False   # a study (one source, no outlet rule) waits until it is scored
     if section == "economy":
         return entry.get("econ", 10) >= MIN_ECON
+    if section == "science":
+        return entry.get("sci", 10) >= MIN_SCI
+    if section == "tech":
+        return entry.get("tech", 10) >= MIN_TECH
     return entry.get("geo", 10) >= MIN_GEO
 
 
@@ -278,7 +341,7 @@ def main(ask=None, clock=None):
     clock = clock or time.monotonic
     start = clock()
     if not KEY:
-        if SECTION != "economy":
+        if SECTION == "war":
             print("ANTHROPIC_API_KEY not set; skipping enrichment")
             return
         # Economy still runs the place filter below: a story with no pin must never be published.
@@ -308,7 +371,11 @@ def main(ask=None, clock=None):
             print("time budget of %.0f s used; no more asks this run" % BUDGET_S)
         if wants and KEY and new < MAX_NEW and not out_of_time:
             try:
-                cache[sid] = ask(s)
+                answer = ask(s)
+                if not answer:
+                    print("claude gave no answer for", sid)
+                    continue
+                cache[sid] = answer
                 new += 1
             except Exception as e:
                 print("claude failed for", sid, e)
@@ -337,16 +404,22 @@ def main(ask=None, clock=None):
             s["impactPoints"] = e["impact_points"]
         if e.get("severity"):
             s["severity"] = e["severity"]   # Vandict's 1-5 scale; the site ignores it
-        if SECTION == "economy":
+        if SECTION != "war":
             apply_country(s, e.get("country"))
+    if SECTION in TOPICS:
+        for s in stories:
+            # every story carries a topic: Claude's pick, else a keyword guess (uncached story, old cache entry, Claude down)
+            topic = (cache.get(s.get("id")) or {}).get("topic")
+            s["topic"] = topic if topic in TOPICS[SECTION] else guess_topic(SECTION, s.get("headline", ""), s.get("sourceHeadline", ""))
     live = {s.get("id") for s in stories}
     before = len(stories)
     stories = [s for s in stories if keep_story(cache.get(s.get("id"), {}), SECTION, study=s.get("kind") == "study")]
-    print("dropped as not economy news:" if SECTION == "economy" else "dropped as not geopolitical:", before - len(stories))
-    if SECTION == "economy":
+    print("dropped as not geopolitical:" if SECTION == "war" else "dropped as not %s news:" % SECTION, before - len(stories))
+    if SECTION != "war":
         stories = cap_studies(stories)
+    if SECTION == "economy":
         n = len(stories)
-        stories = [s for s in stories if s.get("place")]   # every story needs a pin
+        stories = [s for s in stories if s.get("place")]   # every story needs a pin (Science and Tech have no globe)
         print("dropped for no place:", n - len(stories))
     cache = {k: v for k, v in cache.items() if k in live or len(cache) < 400}
     save_json(STORIES, stories, separators=(",", ":"))

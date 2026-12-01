@@ -4,7 +4,15 @@ Sister brands count as one outlet (Politico + Politico Europe, France 24 + its e
 """
 import outlets
 
-FAMILY = {"Politico Europe": "Politico", "SCMP": "South China Morning Post"}
+FAMILY = {
+    "Politico Europe": "Politico", "SCMP": "South China Morning Post",
+    # sister brands of one publisher count as one outlet
+    "Live Science": "Space.com", "Tom's Hardware": "Space.com",       # Future plc
+    "Scientific American": "Nature",                                    # Springer Nature
+    "9to5Google": "9to5Mac",                                            # 9to5 Media
+    "ZDNET": "CNET",                                                    # Ziff Davis
+    "Ars Technica": "Wired",                                            # Conde Nast
+}
 
 
 def outlet_family(name):
@@ -44,3 +52,13 @@ def passes_economy_rule(names):
     """Economy: the strict rule, and at least one top-tier international newsroom among the outlets, so a story
     that only one country's business press carries (an IPO calendar, a local fund) stays out."""
     return passes_strict_rule(names) and any(outlet_family(n) in outlets.TIER1 for n in names)
+
+
+def passes_science_rule(names):
+    """Science: the strict rule, and at least one top-tier science or international newsroom among the outlets."""
+    return passes_strict_rule(names) and any(outlet_family(n) in outlets.SCIENCE_TIER1 for n in names)
+
+
+def passes_tech_rule(names):
+    """Tech: the strict rule, and at least one top-tier tech or international newsroom among the outlets."""
+    return passes_strict_rule(names) and any(outlet_family(n) in outlets.TECH_TIER1 for n in names)

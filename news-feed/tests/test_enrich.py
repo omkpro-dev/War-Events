@@ -101,6 +101,48 @@ class EnrichTests(unittest.TestCase):
         self.assertEqual(kept, {"place": "KYIV, UKRAINE", "lat": 1, "lon": 2, "cat": "x"})
 
 
+class ScienceTechTests(unittest.TestCase):
+    def test_science_section_known(self):
+        import enrich_stories as enrich
+        enrich.check_section("science"); enrich.check_section("tech")
+        self.assertIn("science", enrich.system_prompt("science").lower())
+        self.assertIn("tech", enrich.system_prompt("tech").lower())
+        self.assertEqual(enrich.SECTIONS, ("war", "economy", "science", "tech"))
+        self.assertEqual((enrich.SCIENCE_PROMPT_V, enrich.TECH_PROMPT_V), (1, 1))
+
+    def test_prompts_list_exact_topics_and_score(self):
+        import enrich_stories as enrich
+        from topics import SCIENCE_TOPICS, TECH_TOPICS
+        for sec, topics, key in (("science", SCIENCE_TOPICS, "sci"), ("tech", TECH_TOPICS, "tech")):
+            p = enrich.system_prompt(sec)
+            self.assertIn('"%s"' % key, p)
+            for t in topics:
+                self.assertIn(t, p)
+
+    def test_parse_reply_reads_topic_and_score(self):
+        r = parse_reply('{"headline":"H","summary":"S","impact_points":[],"sci":8,"topic":"Space"}', "science")
+        self.assertEqual((r["sci"], r["topic"]), (8, "Space"))
+        t = parse_reply('{"headline":"H","summary":"S","tech":9,"topic":"AI"}', "tech")
+        self.assertEqual((t["tech"], t["topic"]), (9, "AI"))
+        self.assertNotIn("sci", t)
+
+    def test_unknown_topic_falls_back_to_keywords(self):
+        r = parse_reply('{"headline":"Rocket launches to Mars","summary":"S","impact_points":[],"sci":8,"topic":"Sport"}', "science")
+        self.assertEqual(r["topic"], "Space")
+        r = parse_reply('{"headline":"Nothing matches here","summary":"S"}', "tech")
+        self.assertEqual(r["topic"], "Other")
+
+    def test_keep_story_thresholds(self):
+        import enrich_stories as enrich
+        self.assertTrue(enrich.keep_story({"sci": 7, "v": enrich.prompt_version("science")}, "science"))
+        self.assertFalse(enrich.keep_story({"sci": 6}, "science"))
+        self.assertFalse(enrich.keep_story({"tech": 6, "v": enrich.prompt_version("tech")}, "tech"))
+        self.assertTrue(enrich.keep_story({"tech": 7}, "tech"))
+        self.assertTrue(enrich.keep_story({}, "tech"))   # cached before the score existed
+        self.assertFalse(enrich.keep_story({}, "science", study=True))   # study waits for its score
+        self.assertTrue(enrich.keep_story({"sci": 8}, "science", study=True))
+
+
 if __name__ == "__main__":
     unittest.main()
 

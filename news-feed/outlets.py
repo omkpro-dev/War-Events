@@ -30,6 +30,19 @@ TIER2 = {   # respected regional / specialist outlets
 # Business Insider, Yahoo Finance, Fox Business, City AM), smaller regional titles, and state media
 # (Xinhua, China Daily, TASS).
 
+# Top-tier newsrooms for the Science and Tech sections (a story needs one of these plus two more outlets).
+# Names match the ones the feeds use (AP, BBC News ...); sister brands are merged by sourcing.outlet_family.
+SCIENCE_TIER1 = {
+    "Nature", "Science", "New Scientist", "Scientific American", "BBC News", "The Guardian",
+    "The New York Times", "Reuters", "AP", "NPR", "The Washington Post", "The Economist", "Quanta", "STAT",
+}
+# Phys.org, ScienceAlert, Space.com, Live Science etc. are deliberately not top tier.
+TECH_TIER1 = {
+    "Reuters", "AP", "Bloomberg", "Financial Times", "The Wall Street Journal", "BBC News", "The Guardian",
+    "The New York Times", "The Verge", "Wired", "Ars Technica", "TechCrunch", "CNBC",
+}
+# Engadget, 9to5Mac, Gizmodo, etc. are deliberately not top tier.
+
 WEIGHT = {1: 4.0, 2: 3.0, 3: 1.5}   # credit an outlet adds to a story's score
 CAP = {1: None, 2: 5, 3: 2}         # max items per outlet in one list (None = no limit)
 

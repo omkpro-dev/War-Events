@@ -1,0 +1,102 @@
+name: Update science stories
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"   # every 20 minutes (GitHub may delay runs a little)
+  workflow_dispatch:         # "Run workflow" button
+  push:
+    branches: [main]        # a feature-branch push must never rebuild or force-push science-data
+    paths:
+      - "news-feed/fetch_science.py"
+      - "news-feed/enrich_stories.py"
+      - "news-feed/sourcing.py"
+      - "news-feed/outlets.py"
+      - "news-feed/topics.py"
+      - "news-feed/gazetteer.py"
+      - ".github/workflows/update-science.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: science-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12   # ~32 outlets read one after another, the headline check and one launch API call; runs are 20 min apart
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Previous data (science-data branch)
+        run: |
+          # The bot's files live on the science-data branch (one commit, no history build-up).
+          # Until that branch exists, the run starts from empty memory files.
+          # science_upcoming.json is restored too: when the launch API fails, the last good file is published again.
+          if git ls-remote --exit-code --heads origin science-data >/dev/null 2>&1; then
+            git fetch --depth=1 origin science-data
+            # One file at a time: a file missing on the branch must not stop the others being restored.
+            for f in science_developments.json science_upcoming.json news-feed/science_seen.json news-feed/science_relevance.json news-feed/science_enrich_cache.json news-feed/science_studies.json news-feed/science_study_check.json; do
+              git checkout FETCH_HEAD -- "$f" 2>/dev/null || true
+            done
+            git reset -q
+          fi
+      - name: Fetch stories
+        run: python news-feed/fetch_science.py
+        env:
+          # No NewsAPI/GNews keys: their free quota is War's; Science leans on the free feeds.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # Haiku yes/no relevance check on new headlines
+      - name: Summaries + impact (Claude)
+        run: python news-feed/enrich_stories.py
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SECTION: science
+          OUTPUT_PATH: science_developments.json
+          ENRICH_CACHE_PATH: news-feed/science_enrich_cache.json
+          ENRICH_MAX: "12"
+          ENRICH_BUDGET_S: "240"   # 12 summaries; fetching takes a few of the job's 12 minutes
+      - name: Publish to science-data branch (one commit, no history build-up)
+        run: |
+          mkdir -p /tmp/pub && cd "$GITHUB_WORKSPACE"
+          for f in science_developments.json science_upcoming.json news-feed/science_seen.json news-feed/science_relevance.json news-feed/science_enrich_cache.json news-feed/science_studies.json news-feed/science_study_check.json; do
+            [ -f "$f" ] && mkdir -p "/tmp/pub/$(dirname "$f")" && cp "$f" "/tmp/pub/$f"
+          done
+          cd /tmp/pub
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json   # data only: Vercel skips this branch
+          git init -q
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git checkout -q -b science-data
+          git add -A
+          git commit -q -m "science-data $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" science-data
+      - name: Copy to Cloudflare R2 (skipped until the R2 secrets exist)
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ]; then echo "R2 secrets not set; skipping"; exit 0; fi
+          # Accepts the bare 32-character account id or the whole endpoint address.
+          R2_ACCOUNT_ID=$(printf %s "$R2_ACCOUNT_ID" | tr -d '[:space:]' | sed -E -e 's#^https?://##' -e 's#[.]r2[.]cloudflarestorage[.]com.*$##' -e 's#/.*$##')
+          if ! printf %s "$R2_ACCOUNT_ID" | grep -Eq '^[0-9a-f]{32}$'; then
+            echo "R2_ACCOUNT_ID is not a 32-character account id (it is ${#R2_ACCOUNT_ID} characters); skipping"; exit 1
+          fi
+          cd /tmp/pub
+          for f in science_developments.json science_upcoming.json; do
+            [ -f "$f" ] || continue
+            aws s3 cp "$f" "s3://war-events-data/science-data/$f" --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+              --content-type application/json --cache-control "public, max-age=60" --only-show-errors
+          done
+      - name: Refresh the CDN copy
+        continue-on-error: true
+        run: |
+          for f in science_developments.json science_upcoming.json; do
+            curl -s -m 20 --retry 2 "https://purge.jsdelivr.net/gh/${{ github.repository }}@science-data/$f" > /dev/null || true
+          done
