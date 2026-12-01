@@ -62,6 +62,34 @@ class StudyItems(unittest.TestCase):
             self.assertIsNotNone(fe.place_for_iso2(home), name)
 
 
+class StudyPriority(unittest.TestCase):
+    """Big international institutions first; no narrow academic paper series (NBER, Fed notes)."""
+
+    def test_no_nber_or_fed_papers(self):
+        names = {n for n, _, _ in fe.STUDY_SOURCES}
+        self.assertNotIn("NBER", names)
+        self.assertNotIn("Federal Reserve", names)
+
+    def test_saved_studies_from_removed_sources_dropped(self):
+        self.assertTrue(fe.study_source_kept({"outlet": "IMF"}))
+        self.assertFalse(fe.study_source_kept({"outlet": "NBER"}))
+
+    def test_fifteen_candidates(self):
+        self.assertEqual(fe.MAX_STUDIES, 15)
+
+    def test_big_institutions_picked_before_newer_think_tank_items(self):
+        now = fe.now_utc()
+        def study(inst, i, age):
+            return fe.build_study(fe.qualify_study(art("Report number %d on world trade and growth" % i, inst=inst,
+                                                       url="https://x.org/%s/%d" % (inst, i), age_days=age), now), now)
+        cepr = [study("CEPR (VoxEU)", i, 0) for i in range(20)]          # newest, but a column series
+        imf = [study("IMF", 100 + i, 3) for i in range(3)]              # older, from a big institution
+        picked = fe.pick_studies(cepr + imf)
+        self.assertEqual(len(picked), fe.MAX_STUDIES)
+        for s in imf:
+            self.assertIn(s, picked)
+
+
 class StudySummaries(unittest.TestCase):
     def test_summary_request_says_it_is_a_study(self):
         msg = en.user_message({"kind": "study", "outlets": ["OECD"], "headline": "Youth jobs report"}, [])

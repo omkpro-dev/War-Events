@@ -933,7 +933,7 @@ DROPPED_TLDS = (".in", ".pk")
 # step's 0-10 economy score (enrich_stories.py) still applies. Pinned where the study is about, else at the
 # institution's home.
 STUDY_DAYS = 7          # a study stays this long
-MAX_STUDIES = 10        # study candidates passed on; the summary step shows the newest 5 that pass its score
+MAX_STUDIES = 15        # study candidates passed on (big institutions first); the summary step shows the newest 5 that pass its score
 STUDY_GN = ("https://news.google.com/rss/search?q=site:{}+(report+OR+study+OR+outlook+OR+survey+OR+%22working+paper%22"
             "+OR+analysis)+when:7d&hl=en-US&gl=US&ceid=US:en")
 STUDY_SOURCES = [   # (name, feed, home country)
@@ -945,13 +945,13 @@ STUDY_SOURCES = [   # (name, feed, home country)
     ("PIIE", STUDY_GN.format("piie.com"), "US"),
     ("BIS", "https://www.bis.org/doclist/wppubls.rss", "CH"),
     ("ECB", "https://www.ecb.europa.eu/rss/pub.html", "EU"),
-    ("Federal Reserve", "https://www.federalreserve.gov/feeds/ifdp.xml", "US"),        # international finance papers
-    ("Federal Reserve", "https://www.federalreserve.gov/feeds/feds_notes.xml", "US"),
-    ("NBER", "https://www.nber.org/rss/new.xml", "US"),
     ("WTO", "https://www.wto.org/library/rss/latest_news_e.xml", "CH"),
     ("CEPR (VoxEU)", "https://cepr.org/rss/vox-content", "GB"),
 ]
 STUDY_HOME = {n: h for n, _, h in STUDY_SOURCES}
+# Picked first: the big international institutions, whose outlooks and cross-country reports are the studies people
+# in economics follow. CEPR (VoxEU) and PIIE publish many shorter pieces, so they only fill the remaining places.
+MAJOR_INSTITUTIONS = {"IMF", "World Bank", "OECD", "BIS", "ECB", "WTO", "UNCTAD", "ILO"}
 STUDY_DEFINITION = (
     "a published research study, report, outlook, survey or working paper with findings about the economy, markets, "
     "trade, jobs, prices, finance or development, especially one covering many countries or the world economy. "
@@ -993,8 +993,16 @@ def build_study(q, now):
     }
 
 
+def study_source_kept(q):
+    """A saved study whose source was taken off the list (NBER, the Fed's papers) is dropped."""
+    return q.get("outlet") in STUDY_HOME
+
+
 def pick_studies(studies):
-    return sorted(studies, key=lambda s: s["time"], reverse=True)[:MAX_STUDIES]
+    newest = sorted(studies, key=lambda s: s["time"], reverse=True)
+    major = [s for s in newest if s["outlets"][0] in MAJOR_INSTITUTIONS]
+    rest = [s for s in newest if s["outlets"][0] not in MAJOR_INSTITUTIONS]
+    return sorted((major + rest)[:MAX_STUDIES], key=lambda s: s["time"], reverse=True)
 
 
 def ai_is_study(items, cache):
@@ -1031,7 +1039,7 @@ def ai_is_study(items, cache):
 
 
 def collect_studies(now):
-    store = {q["key"]: q for q in load_json(STUDY_STORE, []) if isinstance(q, dict) and "key" in q}
+    store = {q["key"]: q for q in load_json(STUDY_STORE, []) if isinstance(q, dict) and "key" in q and study_source_kept(q)}
     for name, url, _ in STUDY_SOURCES:
         try:
             items = from_rss(name, url)
