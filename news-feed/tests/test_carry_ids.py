@@ -28,6 +28,17 @@ class CarryIds(unittest.TestCase):
             m.carry_ids([s], OLD)
             self.assertEqual(s["id"], "auto-old", m.__name__)
 
+    def test_never_two_stories_with_one_id(self):
+        for m in (fetch_science, fetch_tech):
+            alaska = story(("Fox News", "7.4 quake strikes Alaska"), ("AP", "Quakes are coincidence"), ("USA Today", "Alaska tsunami"))
+            alaska["id"], alaska["score"] = "auto-alaska", 12
+            other = story(("Phys.org", "Quakes mostly coincidence"), ("CBS", "Quakes not linked"))
+            other["id"] = "auto-old"            # its own first article gives it the id the Alaska story carries over
+            m.carry_ids([alaska, other], OLD)
+            self.assertEqual(alaska["id"], "auto-old", m.__name__)
+            self.assertNotEqual(other["id"], alaska["id"], m.__name__)
+            self.assertTrue(other["id"].startswith("auto-"))
+
 
 if __name__ == "__main__":
     unittest.main()

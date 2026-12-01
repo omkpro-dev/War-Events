@@ -842,6 +842,11 @@ def carry_ids(stories, previous):
             if pid not in taken and n * 2 >= len(s["coverage"]):
                 s["id"] = pid
                 break
+        if s["id"] in taken:   # its own id was already handed to another story: never two stories with one id
+            base, k = s["id"], 2
+            while f"{base}-{k}" in taken:
+                k += 1
+            s["id"] = f"{base}-{k}"
         taken.add(s["id"])
 
 
