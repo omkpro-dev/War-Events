@@ -1,0 +1,31 @@
+{
+ "updated": "2026-12-05T19:35:23Z",
+ "items": [
+  {
+   "topic": "stocks",
+   "text": "Stocks ended the week with sharp losses as the tech selloff accelerated.",
+   "outlets": [
+    "MarketWatch"
+   ]
+  },
+  {
+   "topic": "bonds",
+   "text": "U.S. bonds gained in a catch-up trade as Trump saw progress on Iran.",
+   "outlets": [
+    "Financial Post"
+   ]
+  },
+  {
+   "topic": "crypto",
+   "text": "Bitcoin briefly fell below $41,000, down about 50% in a month, on AI encryption fears.",
+   "outlets": [
+    "Yahoo Finance"
+   ]
+  }
+ ],
+ "outlets": [
+  "MarketWatch",
+  "Financial Post",
+  "Yahoo Finance"
+ ]
+}
