@@ -1,0 +1,328 @@
+{
+ "updated": "2026-12-05T00:01:04Z",
+ "pulse": {
+  "verdict": "steady",
+  "from": null,
+  "position": 0.5,
+  "rows": {
+   "borrowing": "rising",
+   "recession": "none",
+   "jobs": "steady"
+  }
+ },
+ "pulseHistory": [
+  {
+   "date": "2026-11-15",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-16",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-17",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-18",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-19",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-20",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-21",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-22",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-23",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-24",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-25",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-26",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-27",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-28",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-29",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-11-30",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-12-01",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-12-02",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-12-03",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-12-04",
+   "verdict": "steady"
+  },
+  {
+   "date": "2026-12-05",
+   "verdict": "steady"
+  }
+ ],
+ "fedRate": {
+  "asOf": "2026-12-04",
+  "now": 4.0,
+  "next": [
+   {
+    "date": "2026-12-09",
+    "move": "hike"
+   },
+   {
+    "date": "2027-01-27",
+    "move": "hike"
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "mortgages",
+   "asOf": "2026-12-03",
+   "cadence": "daily",
+   "value": 5.08,
+   "change": 0.01,
+   "low": 3.97,
+   "high": 5.31,
+   "position": 0.851,
+   "verdict": "steady",
+   "tone": "hot"
+  },
+  {
+   "id": "brent",
+   "asOf": "2026-12-01",
+   "cadence": "daily",
+   "value": 98.28,
+   "change": -0.85,
+   "low": 59.93,
+   "high": 138.21,
+   "position": 0.539,
+   "verdict": "steady",
+   "tone": "normal"
+  },
+  {
+   "id": "gas",
+   "asOf": "2026-12-01",
+   "cadence": "daily",
+   "value": 3.14,
+   "change": 0.04,
+   "low": 2.42,
+   "high": 30.72,
+   "position": 0.095,
+   "verdict": "steady",
+   "tone": "cool"
+  },
+  {
+   "id": "eurusd",
+   "asOf": "2026-12-04",
+   "cadence": "daily",
+   "value": 1.0801,
+   "change": -0.0026,
+   "low": 1.0801,
+   "high": 1.1974,
+   "position": 0.0,
+   "verdict": "steady",
+   "tone": "cool"
+  },
+  {
+   "id": "claims",
+   "asOf": "2026-12-03",
+   "cadence": "weekly",
+   "value": 181000,
+   "change": -10000,
+   "low": 181000,
+   "high": 235000,
+   "position": 0.0,
+   "verdict": "steady",
+   "tone": "cool"
+  },
+  {
+   "id": "travellers",
+   "asOf": "2026-12-03",
+   "cadence": "daily",
+   "value": 2338973,
+   "change": 944537,
+   "low": 1313323,
+   "high": 3043874,
+   "position": 0.496,
+   "verdict": "rising",
+   "tone": "normal"
+  }
+ ],
+ "curve": {
+  "asOf": "2026-12-03",
+  "verdict": "normal",
+  "today": [
+   {
+    "m": "1m",
+    "y": 4.29
+   },
+   {
+    "m": "2m",
+    "y": 4.35
+   },
+   {
+    "m": "3m",
+    "y": 4.34
+   },
+   {
+    "m": "4m",
+    "y": 4.45
+   },
+   {
+    "m": "6m",
+    "y": 4.52
+   },
+   {
+    "m": "1y",
+    "y": 4.71
+   },
+   {
+    "m": "2y",
+    "y": 4.86
+   },
+   {
+    "m": "3y",
+    "y": 4.89
+   },
+   {
+    "m": "5y",
+    "y": 4.92
+   },
+   {
+    "m": "7y",
+    "y": 4.99
+   },
+   {
+    "m": "10y",
+    "y": 5.08
+   },
+   {
+    "m": "20y",
+    "y": 5.47
+   },
+   {
+    "m": "30y",
+    "y": 5.42
+   }
+  ],
+  "monthAgo": [
+   {
+    "m": "1m",
+    "y": 4.03
+   },
+   {
+    "m": "2m",
+    "y": 4.15
+   },
+   {
+    "m": "3m",
+    "y": 4.17
+   },
+   {
+    "m": "4m",
+    "y": 4.16
+   },
+   {
+    "m": "6m",
+    "y": 4.19
+   },
+   {
+    "m": "1y",
+    "y": 4.28
+   },
+   {
+    "m": "2y",
+    "y": 4.46
+   },
+   {
+    "m": "3y",
+    "y": 4.53
+   },
+   {
+    "m": "5y",
+    "y": 4.59
+   },
+   {
+    "m": "7y",
+    "y": 4.7
+   },
+   {
+    "m": "10y",
+    "y": 4.84
+   },
+   {
+    "m": "20y",
+    "y": 5.27
+   },
+   {
+    "m": "30y",
+    "y": 5.25
+   }
+  ]
+ },
+ "borrowing": {
+  "asOf": "2026-12-03",
+  "verdict": "rising",
+  "position": 0.69
+ },
+ "recession": {
+  "asOf": "2026-12-03",
+  "verdict": "none",
+  "spread": 0.74,
+  "position": 0.104
+ },
+ "comingUp": [
+  {
+   "date": "2026-12-09",
+   "event": "fed"
+  },
+  {
+   "date": "2026-12-10",
+   "event": "claims"
+  },
+  {
+   "date": "2026-12-17",
+   "event": "ecb"
+  },
+  {
+   "date": "2026-12-17",
+   "event": "boe"
+  }
+ ]
+}
