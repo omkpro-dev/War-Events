@@ -1,0 +1,45 @@
+{
+ "updated": "2026-12-01T12:48:13Z",
+ "items": [
+  {
+   "kind": "event",
+   "name": "CES 2027",
+   "time": "2027-01-06T12:00:00Z",
+   "place": "Las Vegas",
+   "url": "https://www.ces.tech/",
+   "end": "2027-01-09T23:59:59Z"
+  },
+  {
+   "kind": "event",
+   "name": "MWC Barcelona 2027",
+   "time": "2027-03-01T12:00:00Z",
+   "place": "Barcelona",
+   "url": "https://www.mwcbarcelona.com/",
+   "end": "2027-03-04T23:59:59Z"
+  },
+  {
+   "kind": "event",
+   "name": "Nvidia GTC 2027",
+   "time": "2027-03-15T12:00:00Z",
+   "place": "San Jose",
+   "url": "https://www.nvidia.com/en-us/gtc/",
+   "end": "2027-03-18T23:59:59Z"
+  },
+  {
+   "kind": "event",
+   "name": "Computex 2027",
+   "time": "2027-06-01T12:00:00Z",
+   "place": "Taipei",
+   "url": "https://www.computextaipei.com.tw/",
+   "end": "2027-06-04T23:59:59Z"
+  },
+  {
+   "kind": "event",
+   "name": "IFA 2027",
+   "time": "2027-09-03T12:00:00Z",
+   "place": "Berlin",
+   "url": "https://www.ifa-berlin.com/",
+   "end": "2027-09-07T23:59:59Z"
+  }
+ ]
+}
