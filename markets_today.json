@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-12T15:35:11Z",
+ "items": [
+  {
+   "topic": "stocks",
+   "text": "Nasdaq ended sharply higher while the Dow shed 150 points as stocks capped a volatile week.",
+   "outlets": [
+    "MarketWatch"
+   ]
+  },
+  {
+   "topic": "europe",
+   "text": "The FTSE 100 snapped a two-week rally as energy and bank stocks fell.",
+   "outlets": [
+    "Reuters"
+   ]
+  },
+  {
+   "topic": "asia",
+   "text": "Cybersecurity stocks soared as AI fears mounted.",
+   "outlets": [
+    "Financial Times"
+   ]
+  },
+  {
+   "topic": "bonds",
+   "text": "The 10-year Treasury yield fell fast in December as investors flip between relief and fear.",
+   "outlets": [
+    "MarketWatch"
+   ]
+  }
+ ],
+ "outlets": [
+  "MarketWatch",
+  "Reuters",
+  "Financial Times"
+ ]
+}
