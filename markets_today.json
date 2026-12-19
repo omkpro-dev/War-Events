@@ -1,0 +1,25 @@
+{
+ "updated": "2026-12-19T18:05:40Z",
+ "items": [
+  {
+   "topic": "stocks",
+   "text": "US stocks rose for a third day as confidence in the AI trade returned, though Micron stalled the chip rally.",
+   "outlets": [
+    "Reuters",
+    "Bloomberg"
+   ]
+  },
+  {
+   "topic": "oil",
+   "text": "Oil prices posted a 5% weekly gain as Iran escalated Hormuz attacks.",
+   "outlets": [
+    "The National"
+   ]
+  }
+ ],
+ "outlets": [
+  "Reuters",
+  "Bloomberg",
+  "The National"
+ ]
+}
