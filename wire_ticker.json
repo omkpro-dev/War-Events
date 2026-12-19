@@ -1,0 +1,538 @@
+[
+ {
+  "title": {
+   "rendered": "A US warship fired its main gun in the Middle East, according to the report."
+  },
+  "ownWords": true,
+  "link": "https://ukdefencejournal.org.uk/american-warship-opens-fire-with-main-gun-in-middle-east/",
+  "date": "2026-12-19T18:00:50+00:00",
+  "image": null,
+  "tags": [
+   "Sea"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "UK Defence Journal"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Russian forces say they shot down 18 Ukrainian drones over several regions and the Black Sea."
+  },
+  "ownWords": true,
+  "link": "https://tass.com/defense/2238343",
+  "date": "2026-12-19T20:56:54+03:00",
+  "image": null,
+  "tags": [
+   "Military & Defense",
+   "Military operation in Ukraine"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "TASS"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "US intelligence reportedly suspects Russian agents caused the large explosions at a Serbian defense plant."
+  },
+  "ownWords": true,
+  "link": "https://kyivindependent.com/us-intelligence-believes-russian-spies-behind-massive-blasts-at-serbian-defense-plant-sources-tell-nyt/",
+  "date": "2026-12-19T17:53:53+00:00",
+  "image": null,
+  "tags": [
+   "Russia",
+   "Serbia",
+   "United States",
+   "GRU",
+   "Sabotage",
+   "Espionage"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Kyiv Independent"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Iran's Revolutionary Guards say two more oil tankers exploded in the Strait of Hormuz."
+  },
+  "ownWords": true,
+  "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBnUHc0WHk1U2hqamlZeXE3WFZpSFYzcXotWlJkc2NzNktla2s0MHdHYTcxdU9UbnM1RHV0VXdGUGJaTXlSbWdmY3BDYzVTeHptODg4bndNSjJMaHNPaVlVdE1aWVhwWnBrdkQ5NnVjdlAxc1VuQ0tla25sT2M?oc=5",
+  "date": "2026-12-19T17:52:15+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Xinhua"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Romania says Russia attacked three cargo ships in its territorial waters, a Nato member state."
+  },
+  "ownWords": true,
+  "link": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
+  "date": "2026-12-19T17:22:40+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "BBC"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "A family in Gaza is grieving a mother and her daughter who died in an Israeli airstrike."
+  },
+  "ownWords": true,
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss",
+  "date": "2026-12-19T17:20:20+00:00",
+  "image": null,
+  "tags": [
+   "Show Types"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Al Jazeera"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "A US outlet questions whether Americans were consulted about a proposed additional one trillion dollars for war."
+  },
+  "ownWords": true,
+  "link": "https://rt-english.com/news/650347-us-ndaa-1tn-war/?utm_source=rss&utm_medium=rss&utm_campaign=RSS",
+  "date": "2026-12-19T16:45:31+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "RT"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "The Strait of Hormuz crisis from the Iran war could push developing economies toward a 57 billion dollar debt burden."
+  },
+  "ownWords": true,
+  "link": "https://sputnikglobe.com/20261219/hormuz-crisis-triggered-by-iran-war-threatens-developing-economies-with-57b-debt-bomb-1125274960.html",
+  "date": "2026-12-19T16:32:45+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Sputnik"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "The US says Somali refugees lacking permanent residence status are eligible for deportation."
+  },
+  "ownWords": true,
+  "link": "https://www.france24.com/en/us-says-somali-refugees-without-permanent-residence-can-be-deported",
+  "date": "2026-12-19T16:22:53+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "France 24"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "The Trump administration is reportedly preparing a $7 billion sale of offensive weapons to Israel."
+  },
+  "ownWords": true,
+  "link": "https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons",
+  "date": "2026-12-19T15:55:16+00:00",
+  "image": null,
+  "tags": [
+   "Trump administration",
+   "Arms trade",
+   "Israel",
+   "US foreign policy",
+   "US politics",
+   "US news",
+   "Middle East and north Africa",
+   "World news"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Guardian"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Yemen's Houthis say they struck three power plants in Saudi Arabia's Jazan region."
+  },
+  "ownWords": true,
+  "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYV9hRE1XX25YNC1idU1xNUtNcHlHdm9aM2tCelhLT2g3QktMcnNZUmlXLVh5Wjk1d1hYVFYzVmhuMlBBZ2ZWN0duNnJTU0FyVWlvUVIzWTJMdnhfTUxIdHc1UGJvdnpON203MHJXY244STFGQ251bHpjYjN2RTlPV3VR?oc=5",
+  "date": "2026-12-19T13:54:48+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "China Daily"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "L3Harris has started construction on a $1 billion rocket motor campus while a defense spending bill remains stalled."
+  },
+  "ownWords": true,
+  "link": "https://www.defensenews.com/econ/2026/12/18/l3harris-breaks-ground-on-1b-rocket-motor-campus-as-defense-bill-stalls/",
+  "date": "2026-12-19T02:14:00+00:00",
+  "image": null,
+  "tags": [
+   "Congress",
+   "Daily News Roundup",
+   "Defense Econ",
+   "Global",
+   "Industry",
+   "MilTech",
+   "Newsletters",
+   "The Americas",
+   "industry",
+   "javelin",
+   "l3harris",
+   "michael duffy",
+   "munitions",
+   "NDAA",
+   "solid rocket motor campus",
+   "solid rocket motors",
+   "Virginia",
+   "Virginia Advanced Propulsion Facilities"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Defense News"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Analysts are debating whether recent Russian logistics moves toward the Kaliningrad exclave pose a security threat."
+  },
+  "ownWords": true,
+  "link": "https://www.twz.com/air/are-russian-logistical-movements-into-its-kaliningrad-exclave-a-threat",
+  "date": "2026-12-18T21:00:03-05:00",
+  "image": null,
+  "tags": [
+   "Air",
+   "Air Forces",
+   "Around The Globe",
+   "Baltic Sea",
+   "Eastern Europe",
+   "Europe",
+   "News & Features",
+   "Russian Air Force",
+   "Ukraine"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "The War Zone"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "A review of 2026 highlights the departure of two senior Army leaders and a new Army campaign plan."
+  },
+  "ownWords": true,
+  "link": "https://breakingdefense.com/2026/12/from-the-departure-of-two-top-army-leaders-to-a-new-campaign-plan-2026-in-review/",
+  "date": "2026-12-18T20:00:00+00:00",
+  "image": null,
+  "tags": [
+   "Land Warfare",
+   "11th Airborne Division",
+   "Adam Telle",
+   "Army",
+   "Christopher LaNeve",
+   "Dan Driscoll",
+   "Gen. Randy George",
+   "low cost interceptor",
+   "Pete Hegseth",
+   "Year in Review 2026"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Breaking Defense"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Uzbekistan is weighing a nuclear energy program, with analysts linking it to money, water supply and regional politics."
+  },
+  "ownWords": true,
+  "link": "https://thediplomat.com/2026/12/uzbekistans-nuclear-gamble-money-water-and-geopolitics/",
+  "date": "2026-12-19T03:57:00+09:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "The Diplomat"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "A newborn in Gaza died from extreme cold as storms hit displacement sites."
+  },
+  "ownWords": true,
+  "link": "https://news.un.org/feed/view/en/story/2026/12/1169035",
+  "date": "2026-12-18T12:00:00+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "UN News"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "China has called on Japan to uphold its obligations under nuclear non-proliferation agreements."
+  },
+  "ownWords": true,
+  "link": "https://news.cgtn.com/news/2026-12-18/China-urges-Japan-to-honor-nuclear-non-proliferation-obligations-1SYB6CErdkc/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World",
+  "date": "2026-12-18T10:23:28+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "CGTN"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Chef José Andrés, after a rare visit inside Gaza, says rebuilding the territory cannot be delayed."
+  },
+  "ownWords": true,
+  "link": "https://www.npr.org/2026/12/18/nx-s1-6083943/jose-andres-gaza-firsthand-account",
+  "date": "2026-12-18T04:11:00-05:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "NPR"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "An inquiry into the Bondi attack found no intelligence failure ahead of the deadly assault on a Jewish event."
+  },
+  "ownWords": true,
+  "link": "https://news.sky.com/story/bondi-beach-shooting-inquiry-finds-no-intelligence-failure-before-attack-on-jewish-hanukkah-event-13625223",
+  "date": "2026-12-18T08:56:00+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Sky News"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "UK ministers were questioned on whether Trident nuclear submarines could also be used for attack missions."
+  },
+  "ownWords": true,
+  "link": "https://ukdefencejournal.org.uk/ministers-asked-if-trident-boats-could-double-as-attack-subs/",
+  "date": "2026-12-19T17:00:25+00:00",
+  "image": null,
+  "tags": [
+   "Sea"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "UK Defence Journal"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "A man hurt in a drone attack in Russia's Bryansk Region has died."
+  },
+  "ownWords": true,
+  "link": "https://tass.com/defense/2238345",
+  "date": "2026-12-19T20:56:34+03:00",
+  "image": null,
+  "tags": [
+   "Military & Defense",
+   "Emergencies",
+   "Military operation in Ukraine"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "TASS"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Romanian F-16 jets downed a drone over the Black Sea, per the report."
+  },
+  "ownWords": true,
+  "link": "https://kyivindependent.com/romanian-f-16-pilots-shoot-down-drone-over-black-sea/",
+  "date": "2026-12-19T17:20:59+00:00",
+  "image": null,
+  "tags": [
+   "Europe",
+   "Romania",
+   "Black Sea",
+   "F-16",
+   "Drones",
+   "Fighter jets",
+   "NATO",
+   "Ukraine",
+   "Russia",
+   "War"
+  ],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Kyiv Independent"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "The UN Security Council has approved residual tasks for UNIFIL after its mandate expires."
+  },
+  "ownWords": true,
+  "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBTem8ySXo3VnN5Z0cyekpkYjBQd3NmUDFJNktOT0JPdG9yQ0R2MHJBU2FJcDQ5bWhYZ3hDZ0RNbGdBNmdtSHhxcUNCY0lzZHZoM3ZhN09tN2NGZ19rVW13d2hrcXFkODBWWm5ZN3RkZC1qeFpMNWpGVnVKcnA?oc=5",
+  "date": "2026-12-19T17:30:16+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "Xinhua"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "title": {
+   "rendered": "Ukraine reportedly named a suspect in a Kyiv car bombing that killed a senior general."
+  },
+  "ownWords": true,
+  "link": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss",
+  "date": "2026-12-19T15:59:59+00:00",
+  "image": null,
+  "tags": [],
+  "_embedded": {
+   "wp:term": [
+    [
+     {
+      "name": "BBC"
+     }
+    ]
+   ]
+  }
+ }
+]
