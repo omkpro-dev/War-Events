@@ -1,0 +1,45 @@
+{
+ "updated": "2026-12-19T15:51:17Z",
+ "launches": [
+  {
+   "name": "Ariane 62 | Metop-SG B1",
+   "rocket": "Ariane 62",
+   "mission": "Metop-SG B1",
+   "site": "Guiana Space Centre, French Guiana",
+   "time": "2026-12-20T00:36:00Z",
+   "url": ""
+  },
+  {
+   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "rocket": "Falcon 9",
+   "mission": "Starlink Group 15-21",
+   "site": "Vandenberg SFB, CA, USA",
+   "time": "2026-12-20T20:45:00Z",
+   "url": ""
+  },
+  {
+   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "rocket": "Starship",
+   "mission": "Starlink Group 31-3 (Starship Flight 16)",
+   "site": "SpaceX Starbase, TX, USA",
+   "time": "2026-12-20T21:00:00Z",
+   "url": ""
+  },
+  {
+   "name": "Long March 8A | SatNet LEO Group TBD?",
+   "rocket": "Long March 8A",
+   "mission": "SatNet LEO Group TBD?",
+   "site": "Wenchang Space Launch Site, People's Republic of China",
+   "time": "2026-12-21T00:40:00Z",
+   "url": ""
+  },
+  {
+   "name": "Kuaizhou 11 | Unknown Payload",
+   "rocket": "Kuaizhou 11",
+   "mission": "Unknown Payload",
+   "site": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "time": "2026-12-21T18:35:00Z",
+   "url": ""
+  }
+ ]
+}
