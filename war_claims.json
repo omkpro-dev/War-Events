@@ -1,0 +1,182 @@
+[
+ {
+  "id": "a76e43581f288a43-none",
+  "articleId": "a76e43581f288a43",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "cae18147f8155d0d-none",
+  "articleId": "cae18147f8155d0d",
+  "conflict": "sudan",
+  "status": "none"
+ },
+ {
+  "id": "d2c2ac23b5638287-none",
+  "articleId": "d2c2ac23b5638287",
+  "conflict": "ethiopia",
+  "status": "none"
+ },
+ {
+  "id": "67d665a96d8191b8-none",
+  "articleId": "67d665a96d8191b8",
+  "conflict": "myanmar",
+  "status": "none"
+ },
+ {
+  "id": "822163f4d75f4faf-none",
+  "articleId": "822163f4d75f4faf",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "7362547ebab81b5f-0",
+  "articleId": "7362547ebab81b5f",
+  "conflict": "ukraine",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTDVQdllOLWI3bUc4RGM1c2VwWEgtcGNEZy1oOUxYYWVOV3p2VDhCclV3MzZlZWRaRENHRjE5NlllQkVmSTBxQ1NkUG5HcTl6YVV5WVY5OGZHRng1UlNtOENDUE5hMkhPZGJRTlphWVVFSDh6bzByWlRVNVJub3pnRDItXzFyTlVGaU5lNm9hb2djY25VaXpRTFVSSlQteUJLYVE5MHBzXzhyaWVURzl0eDVB?oc=5",
+  "outlet": "Мілітарний",
+  "publishedAt": "2026-12-18T11:53:30.000Z",
+  "title": "Khartiia Clears Russian Forces From Hoptivka in Kharkiv Region and Captures POWs",
+  "place": "Hoptivka",
+  "adminHint": "Kharkiv Region",
+  "gainer": "ukraine",
+  "loser": "russia",
+  "kind": "capture",
+  "claimedBy": "gainer",
+  "quote": "Khartiia Clears Russian Forces From Hoptivka in Kharkiv Region and Captures POWs",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.55,
+  "status": "pending",
+  "extractedAt": "2026-12-18T22:36:44.831Z"
+ },
+ {
+  "id": "6a78ecd0c652f548-none",
+  "articleId": "6a78ecd0c652f548",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "1246e7d579f2e1e8-none",
+  "articleId": "1246e7d579f2e1e8",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "742cd748b6cef8e9-none",
+  "articleId": "742cd748b6cef8e9",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "cdd64c13713e6eda-none",
+  "articleId": "cdd64c13713e6eda",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "789d1db08ac27276-none",
+  "articleId": "789d1db08ac27276",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "58c32d1bb870c03d-none",
+  "articleId": "58c32d1bb870c03d",
+  "conflict": "iran",
+  "status": "none"
+ },
+ {
+  "id": "3b7d2473f1aef745-none",
+  "articleId": "3b7d2473f1aef745",
+  "conflict": "sudan",
+  "status": "none"
+ },
+ {
+  "id": "d3daa49bac2465e0-0",
+  "articleId": "d3daa49bac2465e0",
+  "conflict": "somalia",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWTZGTUNNcG8tR0VycDM2d3dGSnBOdlBtZ3ByalFzSVBJWHE4Z3BDcnVvZkY4eWVLbURrbTZMWkdjLVQ1VW9PZDZqRC1nMVRscUNCVDlyR1l5ak90aGRzY3NrUThGY0ZCMlFhWnJ1WjZreDJnQkpzVUVXbVh0czliblJ5V2dPMm1fdnRYRkNCWG9tZW9lTkJCaFFNWmxOTlR3SVFHaXBtZmhMTnV6Zy1WaDZHOTZhX0FRdVVyUWJyN0I3UUlQN3FQMXFCVmtwZw?oc=5",
+  "outlet": "Hiiraan Online",
+  "publishedAt": "2026-12-19T08:25:11.000Z",
+  "title": "Fighters loyal to former state president take control of the Somali city of Baidoa",
+  "place": "Baidoa",
+  "adminHint": null,
+  "gainer": null,
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Fighters loyal to former state president take control of the Somali city of Baidoa",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-19T08:46:24.300Z"
+ },
+ {
+  "id": "680a7b0e3626536a-none",
+  "articleId": "680a7b0e3626536a",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "ffa42e010b88fcde-0",
+  "articleId": "ffa42e010b88fcde",
+  "conflict": "myanmar",
+  "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa1RHbFBXVEMyTVNCb2NWdDVJZVFMWWxYQVVsUUs2WTdmZHY4eHJ1OFl2WGhNQUNNOHI1UWVUY1NIcDFldG1QTU93MDZjb183TkV5cjZ0X19YTnVybXpZUF9kbE9PangtQlF1SXF5TG5lZVVPcXh4QTVjMTNPZXZQMEJqYTlkSklydnJScEpOMFI0ZWtSYUdSNE95T0pnYnBCUU0wX2FxLWhCRFBtOUVZ?oc=5",
+  "outlet": "Burma News International",
+  "publishedAt": "2026-12-19T10:50:52.000Z",
+  "title": "KIA, Arakan Army lead resistance forces in seizing three junta outposts in Tigyaing",
+  "place": "Tigyaing",
+  "adminHint": null,
+  "gainer": "resistance",
+  "loser": "junta",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "KIA, Arakan Army lead resistance forces in seizing three junta outposts in Tigyaing",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-19T11:01:54.345Z"
+ },
+ {
+  "id": "4b2a872614793bfa-none",
+  "articleId": "4b2a872614793bfa",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "182ce10d0f497b6d-0",
+  "articleId": "182ce10d0f497b6d",
+  "conflict": "sudan",
+  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE80bnNkNlJVb190SGdFUFdWUnR1SG5MWlFFUWsyQ3NtYk9kNGRIVE9ueGdxc3dMUm5RVnU5eDRKSnZnb2JfXzh4RHpCWGo1ZkNLV3EzSWcyTkR3LS1Mb3lSLU9lQQ?oc=5",
+  "outlet": "مدى مصر",
+  "publishedAt": "2026-12-19T13:51:17.000Z",
+  "title": "Cabinet reshuffle turns into Juba deal reckoning; Ethiopia-side buildup gives way to RSF drone strikes on Gadarif; military retakes Geisan position, both sides reinforce on Blue Nile front; RSF collides with Jabal Marra defenses",
+  "place": "Geisan",
+  "adminHint": "Blue Nile",
+  "gainer": "saf",
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "military retakes Geisan position",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.45,
+  "status": "pending",
+  "extractedAt": "2026-12-19T14:02:00.542Z"
+ },
+ {
+  "id": "4e17dfd63af45ebf-none",
+  "articleId": "4e17dfd63af45ebf",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "a9edd8597715db10-none",
+  "articleId": "a9edd8597715db10",
+  "conflict": "ukraine",
+  "status": "none"
+ }
+]
