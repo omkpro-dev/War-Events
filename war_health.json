@@ -1,0 +1,180 @@
+{
+ "at": "2026-12-26T11:16:26.414Z",
+ "stats": {
+  "fetched": 380,
+  "added": 10,
+  "total": 1805,
+  "claimsFound": 0,
+  "ms": 33754
+ },
+ "feeds": {
+  "bbc-world": {
+   "name": "BBC",
+   "ok": true,
+   "error": null,
+   "count": 26,
+   "at": "2026-12-26T11:15:52.824Z"
+  },
+  "france24": {
+   "name": "France 24",
+   "ok": true,
+   "error": null,
+   "count": 24,
+   "at": "2026-12-26T11:15:52.925Z"
+  },
+  "aljazeera": {
+   "name": "Al Jazeera",
+   "ok": true,
+   "error": null,
+   "count": 25,
+   "at": "2026-12-26T11:15:52.962Z"
+  },
+  "guardian-world": {
+   "name": "The Guardian",
+   "ok": true,
+   "error": null,
+   "count": 45,
+   "at": "2026-12-26T11:15:53.034Z"
+  },
+  "mee": {
+   "name": "Middle East Eye",
+   "ok": true,
+   "error": null,
+   "count": 20,
+   "at": "2026-12-26T11:15:53.212Z"
+  },
+  "crisisgroup": {
+   "name": "Crisis Group",
+   "ok": true,
+   "error": null,
+   "count": 10,
+   "at": "2026-12-26T11:15:53.225Z"
+  },
+  "kyiv-independent": {
+   "name": "Kyiv Independent",
+   "ok": true,
+   "error": null,
+   "count": 15,
+   "at": "2026-12-26T11:15:53.230Z"
+  },
+  "dw-world": {
+   "name": "DW",
+   "ok": true,
+   "error": null,
+   "count": 13,
+   "at": "2026-12-26T11:15:53.291Z"
+  },
+  "gn-sudan": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 100,
+   "at": "2026-12-26T11:15:53.417Z"
+  },
+  "gn-yemen": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 100,
+   "at": "2026-12-26T11:15:53.456Z"
+  },
+  "gn-syria": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 19,
+   "at": "2026-12-26T11:15:53.500Z"
+  },
+  "gn-ukraine": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 100,
+   "at": "2026-12-26T11:15:53.662Z"
+  },
+  "gn-israel": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 100,
+   "at": "2026-12-26T11:15:53.675Z"
+  },
+  "gn-myanmar": {
+   "name": "Google News",
+   "ok": false,
+   "error": "HTTP 429",
+   "count": 0,
+   "at": "2026-12-26T11:15:53.677Z"
+  },
+  "gn-drc": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 18,
+   "at": "2026-12-26T11:15:53.680Z"
+  },
+  "gn-somalia": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 50,
+   "at": "2026-12-26T11:15:53.760Z"
+  },
+  "gn-sahel": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 16,
+   "at": "2026-12-26T11:15:53.785Z"
+  },
+  "gn-ethiopia": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 14,
+   "at": "2026-12-26T11:15:53.890Z"
+  },
+  "gn-iran": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 51,
+   "at": "2026-12-26T11:15:53.945Z"
+  },
+  "gn-afpak": {
+   "name": "Google News",
+   "ok": true,
+   "error": null,
+   "count": 52,
+   "at": "2026-12-26T11:15:53.992Z"
+  },
+  "gn-lakechad": {
+   "name": "Google News",
+   "ok": false,
+   "error": "HTTP 429",
+   "count": 0,
+   "at": "2026-12-26T11:15:54.043Z"
+  },
+  "gdelt-yemen": {
+   "name": "GDELT",
+   "ok": false,
+   "error": "fetch failed",
+   "count": 0,
+   "at": "2026-12-26T11:16:04.182Z"
+  },
+  "gdelt-sudan": {
+   "name": "GDELT",
+   "ok": false,
+   "error": "fetch failed",
+   "count": 0,
+   "at": "2026-12-26T11:16:14.675Z"
+  },
+  "gdelt-ukraine": {
+   "name": "GDELT",
+   "ok": false,
+   "error": "GDELT 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com",
+   "count": 0,
+   "at": "2026-12-26T11:16:26.376Z"
+  }
+ }
+}

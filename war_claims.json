@@ -1,0 +1,1112 @@
+[
+ {
+  "id": "a76e43581f288a43-none",
+  "articleId": "a76e43581f288a43",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "cae18147f8155d0d-none",
+  "articleId": "cae18147f8155d0d",
+  "conflict": "sudan",
+  "status": "none"
+ },
+ {
+  "id": "d2c2ac23b5638287-none",
+  "articleId": "d2c2ac23b5638287",
+  "conflict": "ethiopia",
+  "status": "none"
+ },
+ {
+  "id": "67d665a96d8191b8-none",
+  "articleId": "67d665a96d8191b8",
+  "conflict": "myanmar",
+  "status": "none"
+ },
+ {
+  "id": "822163f4d75f4faf-none",
+  "articleId": "822163f4d75f4faf",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "7362547ebab81b5f-0",
+  "articleId": "7362547ebab81b5f",
+  "conflict": "ukraine",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTDVQdllOLWI3bUc4RGM1c2VwWEgtcGNEZy1oOUxYYWVOV3p2VDhCclV3MzZlZWRaRENHRjE5NlllQkVmSTBxQ1NkUG5HcTl6YVV5WVY5OGZHRng1UlNtOENDUE5hMkhPZGJRTlphWVVFSDh6bzByWlRVNVJub3pnRDItXzFyTlVGaU5lNm9hb2djY25VaXpRTFVSSlQteUJLYVE5MHBzXzhyaWVURzl0eDVB?oc=5",
+  "outlet": "Мілітарний",
+  "publishedAt": "2026-12-18T11:53:30.000Z",
+  "title": "Khartiia Clears Russian Forces From Hoptivka in Kharkiv Region and Captures POWs",
+  "place": "Hoptivka",
+  "adminHint": "Kharkiv Region",
+  "gainer": "ukraine",
+  "loser": "russia",
+  "kind": "capture",
+  "claimedBy": "gainer",
+  "quote": "Khartiia Clears Russian Forces From Hoptivka in Kharkiv Region and Captures POWs",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.55,
+  "status": "pending",
+  "extractedAt": "2026-12-18T22:36:44.831Z"
+ },
+ {
+  "id": "6a78ecd0c652f548-none",
+  "articleId": "6a78ecd0c652f548",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "1246e7d579f2e1e8-none",
+  "articleId": "1246e7d579f2e1e8",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "742cd748b6cef8e9-none",
+  "articleId": "742cd748b6cef8e9",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "cdd64c13713e6eda-none",
+  "articleId": "cdd64c13713e6eda",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "789d1db08ac27276-none",
+  "articleId": "789d1db08ac27276",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "58c32d1bb870c03d-none",
+  "articleId": "58c32d1bb870c03d",
+  "conflict": "iran",
+  "status": "none"
+ },
+ {
+  "id": "3b7d2473f1aef745-none",
+  "articleId": "3b7d2473f1aef745",
+  "conflict": "sudan",
+  "status": "none"
+ },
+ {
+  "id": "d3daa49bac2465e0-0",
+  "articleId": "d3daa49bac2465e0",
+  "conflict": "somalia",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWTZGTUNNcG8tR0VycDM2d3dGSnBOdlBtZ3ByalFzSVBJWHE4Z3BDcnVvZkY4eWVLbURrbTZMWkdjLVQ1VW9PZDZqRC1nMVRscUNCVDlyR1l5ak90aGRzY3NrUThGY0ZCMlFhWnJ1WjZreDJnQkpzVUVXbVh0czliblJ5V2dPMm1fdnRYRkNCWG9tZW9lTkJCaFFNWmxOTlR3SVFHaXBtZmhMTnV6Zy1WaDZHOTZhX0FRdVVyUWJyN0I3UUlQN3FQMXFCVmtwZw?oc=5",
+  "outlet": "Hiiraan Online",
+  "publishedAt": "2026-12-19T08:25:11.000Z",
+  "title": "Fighters loyal to former state president take control of the Somali city of Baidoa",
+  "place": "Baidoa",
+  "adminHint": null,
+  "gainer": null,
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Fighters loyal to former state president take control of the Somali city of Baidoa",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-19T08:46:24.300Z"
+ },
+ {
+  "id": "680a7b0e3626536a-none",
+  "articleId": "680a7b0e3626536a",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "ffa42e010b88fcde-0",
+  "articleId": "ffa42e010b88fcde",
+  "conflict": "myanmar",
+  "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa1RHbFBXVEMyTVNCb2NWdDVJZVFMWWxYQVVsUUs2WTdmZHY4eHJ1OFl2WGhNQUNNOHI1UWVUY1NIcDFldG1QTU93MDZjb183TkV5cjZ0X19YTnVybXpZUF9kbE9PangtQlF1SXF5TG5lZVVPcXh4QTVjMTNPZXZQMEJqYTlkSklydnJScEpOMFI0ZWtSYUdSNE95T0pnYnBCUU0wX2FxLWhCRFBtOUVZ?oc=5",
+  "outlet": "Burma News International",
+  "publishedAt": "2026-12-19T10:50:52.000Z",
+  "title": "KIA, Arakan Army lead resistance forces in seizing three junta outposts in Tigyaing",
+  "place": "Tigyaing",
+  "adminHint": null,
+  "gainer": "resistance",
+  "loser": "junta",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "KIA, Arakan Army lead resistance forces in seizing three junta outposts in Tigyaing",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-19T11:01:54.345Z"
+ },
+ {
+  "id": "4b2a872614793bfa-none",
+  "articleId": "4b2a872614793bfa",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "182ce10d0f497b6d-0",
+  "articleId": "182ce10d0f497b6d",
+  "conflict": "sudan",
+  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE80bnNkNlJVb190SGdFUFdWUnR1SG5MWlFFUWsyQ3NtYk9kNGRIVE9ueGdxc3dMUm5RVnU5eDRKSnZnb2JfXzh4RHpCWGo1ZkNLV3EzSWcyTkR3LS1Mb3lSLU9lQQ?oc=5",
+  "outlet": "مدى مصر",
+  "publishedAt": "2026-12-19T13:51:17.000Z",
+  "title": "Cabinet reshuffle turns into Juba deal reckoning; Ethiopia-side buildup gives way to RSF drone strikes on Gadarif; military retakes Geisan position, both sides reinforce on Blue Nile front; RSF collides with Jabal Marra defenses",
+  "place": "Geisan",
+  "adminHint": "Blue Nile",
+  "gainer": "saf",
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "military retakes Geisan position",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.45,
+  "status": "pending",
+  "extractedAt": "2026-12-19T14:02:00.542Z"
+ },
+ {
+  "id": "4e17dfd63af45ebf-none",
+  "articleId": "4e17dfd63af45ebf",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "a9edd8597715db10-none",
+  "articleId": "a9edd8597715db10",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "e1a14cd406e88ad5-none",
+  "articleId": "e1a14cd406e88ad5",
+  "conflict": "myanmar",
+  "status": "none"
+ },
+ {
+  "id": "2abe1acdb31dd062-none",
+  "articleId": "2abe1acdb31dd062",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "dc56655ab0e8ca60-0",
+  "articleId": "dc56655ab0e8ca60",
+  "conflict": "somalia",
+  "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZThCeUxGdTdUdXFoRVdXeTRDZWxldFhUSFNITkxlUnBhN09IclJHSXBNLU1YWjg1MW92VGZ0Ql9TcEU3MG0yR1JNdFdyU2QydFJCWm9HRGV0YmFLeUEyQmpuazlKWmxtV3F3MDA3OExOd1pxYzE1aHhIQW55dk95QlZ2VERfNFFpYWUzZHJ4bjcxaDJqZ0kyc2gzQk1FRFRDWm0taWR2MGdQUGE1SlhJY2VuNjBwaEF3UV9mRlRpLWNVbUg2RU9Dakpja3lsU3Vt?oc=5",
+  "outlet": "Hiiraan Online",
+  "publishedAt": "2026-12-20T12:15:09.000Z",
+  "title": "Forces loyal to Laftagareen capture Wajid district after clashes with federal troops",
+  "place": "Wajid",
+  "adminHint": null,
+  "gainer": null,
+  "loser": "govt",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Forces loyal to Laftagareen capture Wajid district after clashes with federal troops",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-20T12:31:36.423Z"
+ },
+ {
+  "id": "cd2aa6d8fd25eb77-none",
+  "articleId": "cd2aa6d8fd25eb77",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "e314a42e7da3737e-none",
+  "articleId": "e314a42e7da3737e",
+  "conflict": "afpak",
+  "status": "none"
+ },
+ {
+  "id": "a5bf318984e02921-none",
+  "articleId": "a5bf318984e02921",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "0d6a26ffccc8fbbc-none",
+  "articleId": "0d6a26ffccc8fbbc",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "3e709611da3d5c46-0",
+  "articleId": "3e709611da3d5c46",
+  "conflict": "somalia",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMkhUWm1IeWRwYXNrbTBjNHBVc3ctWkZIV2ZheVNKZDBndnN2YnR1WDVnNzJaMVQ3OUJkWWpyVEEwZDhSa1RFU3Rsbl83cS00NGFrOVVVQW54SVlTNV83d3Bwa0hLZFdyUDBYejdTanRoS0s0TmxOSnV3UklOQ3dYQTlpTnR5Q1ZNZ0tJZlRvQ3loNm5YdlpMMDNfWmNacXlPVWRlWF9uTG1PQnRaQVRNVVVUS3ItbUYxdEZaal9DMnpYdw?oc=5",
+  "outlet": "Horseed Media",
+  "publishedAt": "2026-12-20T15:28:00.000Z",
+  "title": "Somalia: Laftagareen-Backed Forces Take Control of Most of Waajid District Following Clashes",
+  "place": "Waajid",
+  "adminHint": "Bakool",
+  "gainer": "govt",
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Laftagareen-Backed Forces Take Control of Most of Waajid District Following Clashes",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.5,
+  "status": "pending",
+  "extractedAt": "2026-12-20T15:31:37.140Z"
+ },
+ {
+  "id": "615f04c0f5c01585-none",
+  "articleId": "615f04c0f5c01585",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "801e6bb99a280e54-none",
+  "articleId": "801e6bb99a280e54",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "35e154b11af9c672-0",
+  "articleId": "35e154b11af9c672",
+  "conflict": "israel",
+  "url": "https://www.aljazeera.com/news/2026/12/20/israeli-attacks-kill-4-in-gaza-as-eisenkot-continues-netanyahus-policies?traffic_source=rss",
+  "outlet": "Al Jazeera",
+  "publishedAt": "2026-12-20T16:17:54.000Z",
+  "title": "Israeli attacks kill 4 in Gaza as Eisenkot continues Netanyahu’s policies",
+  "place": "Deir el-Balah",
+  "adminHint": null,
+  "gainer": "israel",
+  "loser": null,
+  "kind": "advance",
+  "claimedBy": "unclear",
+  "quote": "Israeli tanks have advanced into the city of Deir el-Balah and targeted Palestinians.",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-20T16:31:37.986Z"
+ },
+ {
+  "id": "0abd32e0cef6d783-0",
+  "articleId": "0abd32e0cef6d783",
+  "conflict": "drc",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTDlXQUFoRndCdGVwLVhYYi1LaXZzVWJwanFaRDBRSXFiRzVLWGQ2Q2FfNkh3S3I4QjBkZmw3NjlUWnlzZmxWOU5tYjd5LXVWOUF4UG96dmRCb3VRZldpNVc5WlJVV1UxSlplR3VmVjl6Z1NOZElPclMyQVNkZ29DcG40Zm5POHJfeWpmTmswU250RzhueEJnbzZKbjlkVDJ5dkcw?oc=5",
+  "outlet": "Alton Telegraph",
+  "publishedAt": "2026-12-20T16:56:37.000Z",
+  "title": "Rebels seize town of Sange in eastern Congo in latest advance, a local official and residents say",
+  "place": "Sange",
+  "adminHint": null,
+  "gainer": "m23",
+  "loser": "fardc",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Rebels seize town of Sange in eastern Congo in latest advance, a local official and residents say",
+  "voice": "attributed",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-20T17:01:54.416Z"
+ },
+ {
+  "id": "aef1cd8931ab7026-none",
+  "articleId": "aef1cd8931ab7026",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "4ca021d18498e2f6-none",
+  "articleId": "4ca021d18498e2f6",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "91b59c09e4b6caa9-none",
+  "articleId": "91b59c09e4b6caa9",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "62a7a3b630e7f78f-none",
+  "articleId": "62a7a3b630e7f78f",
+  "conflict": "syria",
+  "status": "none"
+ },
+ {
+  "id": "c8bfe2d0868c8e2e-none",
+  "articleId": "c8bfe2d0868c8e2e",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "0e965870f6f87f63-0",
+  "articleId": "0e965870f6f87f63",
+  "conflict": "somalia",
+  "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBKQVpQS0JUQ01TMW9CeVU1TkJ0bVN1X2lUVzR2cmtUYks4U3ZjWE1nODRKUDdJeEZ5ajRGd1p3WTVDVGMxZ3JrcVBqQ1NtZjZSZGc?oc=5",
+  "outlet": "Addis Standard",
+  "publishedAt": "2026-12-21T05:45:15.000Z",
+  "title": "Daily_Brief: Anti-government forces capture strategic town in #Somalia’s #Bakool region after clashes with federal troops",
+  "place": "Bakool region (strategic town, name not given)",
+  "adminHint": "Bakool",
+  "gainer": null,
+  "loser": "govt",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Anti-government forces capture strategic town in #Somalia’s #Bakool region after clashes with federal troops",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.3,
+  "status": "pending",
+  "extractedAt": "2026-12-21T06:01:48.120Z"
+ },
+ {
+  "id": "d1c11c6914f4e3fc-none",
+  "articleId": "d1c11c6914f4e3fc",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "90152a7ccf398ed6-none",
+  "articleId": "90152a7ccf398ed6",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "49ff9dbb42a44b79-none",
+  "articleId": "49ff9dbb42a44b79",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "1f2e5814bf13bc4f-none",
+  "articleId": "1f2e5814bf13bc4f",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "138a3b7802764a59-none",
+  "articleId": "138a3b7802764a59",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "b4063d7b0fe79ede-none",
+  "articleId": "b4063d7b0fe79ede",
+  "conflict": "myanmar",
+  "status": "none"
+ },
+ {
+  "id": "cac5d5c0b47540c0-none",
+  "articleId": "cac5d5c0b47540c0",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "dca595fe36bff194-none",
+  "articleId": "dca595fe36bff194",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "cd6f7b6f0364698a-none",
+  "articleId": "cd6f7b6f0364698a",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "4357336bc63e8d31-none",
+  "articleId": "4357336bc63e8d31",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "4f0957ba848ca3ba-none",
+  "articleId": "4f0957ba848ca3ba",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "b2690363e5e5caf9-none",
+  "articleId": "b2690363e5e5caf9",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "98c5c5b4a7f37104-none",
+  "articleId": "98c5c5b4a7f37104",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "50127d2083a82fc9-none",
+  "articleId": "50127d2083a82fc9",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "060ca6d3ebc4a3af-none",
+  "articleId": "060ca6d3ebc4a3af",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "ba7bad084095b293-none",
+  "articleId": "ba7bad084095b293",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "1ed0ba7fe4f7e2b9-none",
+  "articleId": "1ed0ba7fe4f7e2b9",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "cab59ca8038468a4-none",
+  "articleId": "cab59ca8038468a4",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "499706ae69258522-none",
+  "articleId": "499706ae69258522",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "679f57668e53aca8-none",
+  "articleId": "679f57668e53aca8",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "d5f30f62ee09073a-0",
+  "articleId": "d5f30f62ee09073a",
+  "conflict": "drc",
+  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQd2tZVnVMTl9MSkY2WjhLUmJQNnF5dWRzMDQ3Nm5qd0xPWmd2MWVIeWpnZFVuRWhRRWhiQ25FbndYNTNVajlpQURBbHhjSGFJcWtnVHJONEg3TTl1dGFEdUhEV3dWV2VWYUxzYVRKMFhnbkZ6UjJTY21vd0Y0am9LaFBLa1PSAYoBQVVfeXFMTVFTSjZ6VU9VVDR5WDZ4d2dHNnM2QThZN2VPNGNJUkxCbEZZREFqM1c0UGlWZUphMWxIdDdlTXdNWDJRekpiN05uQ012bW16Q1dpZnkzSDZnYUhUcDBnSXZETHRHUnBqMmN5eDZ4aDdPeWllNDE5UWw4azZQckhxYTNDckZUQWpiMDFB?oc=5",
+  "outlet": "RT International",
+  "publishedAt": "2026-12-21T15:12:06.000Z",
+  "title": "DR Congo rebels claim control of Sange",
+  "place": "Sange",
+  "adminHint": null,
+  "gainer": "m23",
+  "loser": "fardc",
+  "kind": "capture",
+  "claimedBy": "gainer",
+  "quote": "DR Congo rebels claim control of Sange",
+  "voice": "attributed",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-21T17:16:36.248Z"
+ },
+ {
+  "id": "caf454b241fbe5e5-none",
+  "articleId": "caf454b241fbe5e5",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "3903aad88e577215-none",
+  "articleId": "3903aad88e577215",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "9a06c38cd0885989-none",
+  "articleId": "9a06c38cd0885989",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "6653306aed3a8575-none",
+  "articleId": "6653306aed3a8575",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "6c0951cf7bcabdbb-0",
+  "articleId": "6c0951cf7bcabdbb",
+  "conflict": "drc",
+  "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPOS1WZk5RNXR5WWk2RUxEQmlCb3E3RGVLUE5yc01fdUlVQU1TakZLa1FPRjRPZ3N2RmxQUHo5QnNzaVVrMmc1dFJTNHJ0LUZjSndhcGFZMjNLZ1NsRFBtbWM5N29nUlZNY1BfMVBxRjRZU2VEVDkxLUNkblEtSDVic2ZPUktfR25SU2hDaDBDZERBOHBsX2ZhOW5Pcm52RnhrNFFmYUtUdXhsQmVITEVLNDNTR2ZyY0IyYzlrRjJVVjNMSDJ2bV9oQ3JXcEJZWmRCd1J3MklpQ214MDlGcW53VG9MUmJUWG5qUTNjWDhvdHhMM2VmRElTRXZ3?oc=5",
+  "outlet": "Dailyhunt",
+  "publishedAt": "2026-12-21T02:29:46.000Z",
+  "title": "Rebels capture town of Sange in latest advance in eastern Congo: Report",
+  "place": "Sange",
+  "adminHint": null,
+  "gainer": "m23",
+  "loser": "fardc",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Rebels capture town of Sange in latest advance in eastern Congo: Report",
+  "voice": "attributed",
+  "wire": null,
+  "confidence": 0.5,
+  "status": "pending",
+  "extractedAt": "2026-12-22T01:31:43.630Z"
+ },
+ {
+  "id": "d472a7c01335d279-0",
+  "articleId": "d472a7c01335d279",
+  "conflict": "drc",
+  "url": "https://www.aljazeera.com/news/2026/12/22/kabila-led-rebels-reportedly-seize-key-dr-congo-town-near-uvira?traffic_source=rss",
+  "outlet": "Al Jazeera",
+  "publishedAt": "2026-12-22T02:17:27.000Z",
+  "title": "Kabila-led rebels reportedly seize key DR Congo town near Uvira",
+  "place": "Uvira",
+  "adminHint": "South Kivu",
+  "gainer": null,
+  "loser": "fardc",
+  "kind": "contested",
+  "claimedBy": "unclear",
+  "quote": "Kabila-led rebels reportedly seize key DR Congo town near Uvira",
+  "voice": "attributed",
+  "wire": null,
+  "confidence": 0.3,
+  "status": "pending",
+  "extractedAt": "2026-12-22T02:31:48.474Z"
+ },
+ {
+  "id": "d472a7c01335d279-1",
+  "articleId": "d472a7c01335d279",
+  "conflict": "drc",
+  "url": "https://www.aljazeera.com/news/2026/12/22/kabila-led-rebels-reportedly-seize-key-dr-congo-town-near-uvira?traffic_source=rss",
+  "outlet": "Al Jazeera",
+  "publishedAt": "2026-12-22T02:17:27.000Z",
+  "title": "Kabila-led rebels reportedly seize key DR Congo town near Uvira",
+  "place": "Uvira",
+  "adminHint": "South Kivu",
+  "gainer": null,
+  "loser": null,
+  "kind": "denial",
+  "claimedBy": "loser",
+  "quote": "South Kivu authorities dispute the reported capture",
+  "voice": "attributed",
+  "wire": null,
+  "confidence": 0.45,
+  "status": "pending",
+  "extractedAt": "2026-12-22T02:31:48.474Z"
+ },
+ {
+  "id": "9534b238e7e3386a-none",
+  "articleId": "9534b238e7e3386a",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "2962675ff6be4c3d-none",
+  "articleId": "2962675ff6be4c3d",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "31a132b731577403-none",
+  "articleId": "31a132b731577403",
+  "conflict": "sudan",
+  "status": "none"
+ },
+ {
+  "id": "d0300334517fcdaf-none",
+  "articleId": "d0300334517fcdaf",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "c4b30ff1de8f8faa-none",
+  "articleId": "c4b30ff1de8f8faa",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "954b5b6aec5c6ccc-none",
+  "articleId": "954b5b6aec5c6ccc",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "1e6a4ee6a6069dc5-none",
+  "articleId": "1e6a4ee6a6069dc5",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "540c48962815b438-0",
+  "articleId": "540c48962815b438",
+  "conflict": "somalia",
+  "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBOSWVIQVZncnBBdGVHYlVXQWtXNklJSUFYOHJtdlpKZ2RWUlVhTnlfcDNfRXJvRnAtNHRMRGlUYkhIbGZTQVE?oc=5",
+  "outlet": "Mereja",
+  "publishedAt": "2026-12-22T11:30:00.000Z",
+  "title": "Somalia Wajid falls to Laftagareen forces after clashes with federal troops in Bakool",
+  "place": "Wajid",
+  "adminHint": "Bakool",
+  "gainer": null,
+  "loser": "govt",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Somalia Wajid falls to Laftagareen forces after clashes with federal troops in Bakool",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.55,
+  "status": "pending",
+  "extractedAt": "2026-12-22T12:01:47.721Z"
+ },
+ {
+  "id": "43655d2e7af749ed-none",
+  "articleId": "43655d2e7af749ed",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "aefd84326424bc3c-none",
+  "articleId": "aefd84326424bc3c",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "0d5bb180dccb170a-none",
+  "articleId": "0d5bb180dccb170a",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "832308627281bffb-none",
+  "articleId": "832308627281bffb",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "41ef3c0da7b6b125-none",
+  "articleId": "41ef3c0da7b6b125",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "64a6c6849179c755-0",
+  "articleId": "64a6c6849179c755",
+  "conflict": "ukraine",
+  "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQVEdMV0ZvZFJZcjFoRl80UnJvVERmdVh0TmdPb3ZMcnYzSGFMbkZ5M3VZZXYzZDJuNFo4aDU3dGNIWDJjNXYxUXFybXZncFRtRWhVYkdneGFRLWtQOVdQNi1KaTQ2am5Lc1JaSUFWZGRGZlk3cmdoSm9yS2VmcVN0SVpEeTFIOWZUV1pNLWJWYVNqOHFqd0plQ3BubVlsb1R3VFkyRTVOU0lYLXFMZmI2RmRPWjJOelg2VXhtaThZelZKZHg2MnBtMnpXamZISmsyc0E0SDA2cExYM2pRUzhXVll2MlMxQzRZTkVkMGJqdVlxLXk5STM5UjZBWFN1S28xcWxCc0JRY0ZRZ2lnOUE?oc=5",
+  "outlet": "Euromaidan Press",
+  "publishedAt": "2026-12-22T16:04:05.000Z",
+  "title": "Russia is still fighting for a city it declared captured in July: 43 attacks in one day on the Kostiantynivka front in Ukraine's Donetsk Oblast",
+  "place": "Kostiantynivka",
+  "adminHint": "Donetsk Oblast",
+  "gainer": "russia",
+  "loser": "ukraine",
+  "kind": "contested",
+  "claimedBy": "gainer",
+  "quote": "Russia is still fighting for a city it declared captured in July: 43 attacks in one day on the Kostiantynivka front in Ukraine's Donetsk Oblast",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-22T16:16:29.778Z"
+ },
+ {
+  "id": "21eeb75a29cebe71-none",
+  "articleId": "21eeb75a29cebe71",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "74a87ccafebf91f0-none",
+  "articleId": "74a87ccafebf91f0",
+  "conflict": "myanmar",
+  "status": "none"
+ },
+ {
+  "id": "18d20b6b5d29613f-none",
+  "articleId": "18d20b6b5d29613f",
+  "conflict": "iran",
+  "status": "none"
+ },
+ {
+  "id": "b305150f06aa1779-none",
+  "articleId": "b305150f06aa1779",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "28be2be2567e3cc0-none",
+  "articleId": "28be2be2567e3cc0",
+  "conflict": "sudan",
+  "status": "none"
+ },
+ {
+  "id": "be5d375141b633de-none",
+  "articleId": "be5d375141b633de",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "26d551a6c08b0561-none",
+  "articleId": "26d551a6c08b0561",
+  "conflict": "ethiopia",
+  "status": "none"
+ },
+ {
+  "id": "00a15e6e48bf6187-0",
+  "articleId": "00a15e6e48bf6187",
+  "conflict": "somalia",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQmRDUTMzRnY1S0I5alp5NEdPSlVaRzVEX05lUG1KQlo1aV9LS0dVeW9LeWJxaEhDaklqRFRIbVB1aWJ3SXoxSmRZUWVPOVNGMHhseFBXOERKMVlWbWZPeFRUb2tFNEw1bnhpVXF2cUh3TTBNRXBFMjdlRzg2bEFxOENvT1FGRE8yWm5tNC1UdlVvc0k?oc=5",
+  "outlet": "Yeni Safak English",
+  "publishedAt": "2026-12-23T07:09:25.000Z",
+  "title": "‘Six al-Shabaab militants killed, villages liberated’",
+  "place": "unnamed villages",
+  "adminHint": null,
+  "gainer": "govt",
+  "loser": "shabaab",
+  "kind": "capture",
+  "claimedBy": "gainer",
+  "quote": "villages liberated",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.2,
+  "status": "pending",
+  "extractedAt": "2026-12-23T13:16:26.364Z"
+ },
+ {
+  "id": "a8cad30a808661d7-none",
+  "articleId": "a8cad30a808661d7",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "ad0df01cb45b1407-none",
+  "articleId": "ad0df01cb45b1407",
+  "conflict": "iran",
+  "status": "none"
+ },
+ {
+  "id": "fb4ce3b06f9778a5-none",
+  "articleId": "fb4ce3b06f9778a5",
+  "conflict": "myanmar",
+  "status": "none"
+ },
+ {
+  "id": "93153250ee161310-none",
+  "articleId": "93153250ee161310",
+  "conflict": "iran",
+  "status": "none"
+ },
+ {
+  "id": "9bc91fd6454b00fe-none",
+  "articleId": "9bc91fd6454b00fe",
+  "conflict": "israel",
+  "status": "none"
+ },
+ {
+  "id": "3aefde0da0c66e94-none",
+  "articleId": "3aefde0da0c66e94",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "2b8621551e56396b-none",
+  "articleId": "2b8621551e56396b",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "313d1d7c210ae91d-none",
+  "articleId": "313d1d7c210ae91d",
+  "conflict": "myanmar",
+  "status": "none"
+ },
+ {
+  "id": "1eaada8a1555f8f6-0",
+  "articleId": "1eaada8a1555f8f6",
+  "conflict": "yemen",
+  "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaFBmbldweVAxdXpra2tNN25pSnNITFF4dkRpX0lSbkREWERydC11V01CQl9zQzRkN2hoei1WV3gzTWNXelJlXzF4b284U2FUNUd2akQyU21xSzJKb3lxc0tMZnNGcExHRnN4bDVZaHpYWGUzVXUwM0RoNnpkcXZzTXhBczhQUUdwNnRfcWlGd0MzUDkwLUR3UkJBS2NqTzhlRjNTZQ?oc=5",
+  "outlet": "جريدة القدس",
+  "publishedAt": "2026-12-24T06:56:59.000Z",
+  "title": "Taiz battles escalate and Houthis announce control of Al-Arous area",
+  "place": "Al-Arous",
+  "adminHint": "Taiz",
+  "gainer": "houthis",
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "gainer",
+  "quote": "Houthis announce control of Al-Arous area",
+  "voice": "attributed",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-24T08:31:37.679Z"
+ },
+ {
+  "id": "474d5eac06443872-none",
+  "articleId": "474d5eac06443872",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "0ac8bd08d7453bce-none",
+  "articleId": "0ac8bd08d7453bce",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "3cb069c0ea0d0ddc-0",
+  "articleId": "3cb069c0ea0d0ddc",
+  "conflict": "yemen",
+  "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNRzFoZ2kwU2oxTE9OQ2hiVk5EbDd3a2QyTGNGeVJMT0FFZVRhdFl3MkhZSGdxZ25MV29odDNlcXNOdFFpd3d0TTRRLW1LMlRTNEpuQXlvd0pmOHUxZlRnSzVQSmh3OGdlNUljN1pSUVBGb2o4ZU03cHpydmhJc3A3dU5HejJLaUYydm1zYVgzNzhzZGkwYlBOdUJlN1hSbFRzVkhkY2JnNnlqMkR4V002VkJoaWhzYVhRV2RzTGtRaDVHQkJndGpMNlRLVFJIOHZuQXktV0RkN1J5T2lKOEVjTDh5RXNPNDMzSzcxSnJB0gHzAUFVX3lxTE1RTUFOODlGQUFkeDBmeHBtcmpMRm04UjQ3ZkFiWU5uZE5kcDYtSUpfa1JDTGpmbTE5RVBENFItN25uQ1Z4X0lDWjA1cUc5VlNNTWRCWUtvWnB5N2RzNjBaRklWMkJwVEdOVjZxR19fMzB0UERLc3gzSkVjaFhaUUhiUTNtNVlpbEsyY3lPZGFEdGJvbGpEODNCMVFscEVZTkt2bEhCMFV3Sk1yLTJteVA5WWU3Nzl1cTJXZGFrdVpXWmZCZzhPTzlURXBVdnd3ZXp5djFnSkpFTXZGNHB2VVJuMm44Smo1OFJFQ0dmbUpnWUFMOA?oc=5",
+  "outlet": "The Times of India",
+  "publishedAt": "2026-12-24T10:46:00.000Z",
+  "title": "Yemen's Houthis capture strategic mountain peak overlooking besieged Taiz city",
+  "place": "strategic mountain peak overlooking Taiz city",
+  "adminHint": "Taiz",
+  "gainer": "houthis",
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Yemen's Houthis capture strategic mountain peak overlooking besieged Taiz city",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.35,
+  "status": "pending",
+  "extractedAt": "2026-12-24T11:16:38.199Z"
+ },
+ {
+  "id": "9902653e8b0231f3-none",
+  "articleId": "9902653e8b0231f3",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "27c4a16b3c4204bb-0",
+  "articleId": "27c4a16b3c4204bb",
+  "conflict": "yemen",
+  "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE52ZjMxZGZwbHJ4MkFwNG94RzZnRWRFNzN3WWEzRlk5QUctRDl5Vk9vNi05V0NaaFVMYWRoZWJvVmUyQzV3LW9zcjlMajhRYWFMaW5RN1VMTEU?oc=5",
+  "outlet": "Ahram Online",
+  "publishedAt": "2026-12-24T12:03:15.000Z",
+  "title": "Yemen's Houthis seize key peak overlooking besieged city of Taiz - Region - World",
+  "place": "key peak overlooking Taiz",
+  "adminHint": "Taiz",
+  "gainer": "houthis",
+  "loser": null,
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Yemen's Houthis seize key peak overlooking besieged city of Taiz",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.4,
+  "status": "pending",
+  "extractedAt": "2026-12-24T12:16:36.287Z"
+ },
+ {
+  "id": "65ce0057bf55d7cb-none",
+  "articleId": "65ce0057bf55d7cb",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "7658cb27e74a0467-none",
+  "articleId": "7658cb27e74a0467",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "bfeea82134891795-0",
+  "articleId": "bfeea82134891795",
+  "conflict": "yemen",
+  "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPRWk0Y28yQzVxQ1dvRkJLSE9ERC15Yk9fRFNrcTlzOW1uVTNqdjZfVmR1RnJ4dGVsSnltQzZXM1ZYVGM0Y2s2aVYyYUt6YUR6RnJWWFlJdXYyeXdUazd5a1BsOUJqeFgwdFRvQ0phbkNIRHJmSm84MGZxZ0kzS18xZjJlVXZOQ2I2djhVMHpNTjNJcGNzU0tSdTlLYUx0RlJsT2FEQTQyQ2VnY0hRdUNQeUpEYWUzM1hrbWZKWUtDaTdWVE12dExlUjRHenRMeHd5?oc=5",
+  "outlet": "Firstpost",
+  "publishedAt": "2026-12-24T15:21:10.000Z",
+  "title": "Houthis seize strategic mountain overlooking Yemen’s Taiz, raise fears of advance into city",
+  "place": "strategic mountain overlooking Taiz",
+  "adminHint": "Taiz",
+  "gainer": "houthis",
+  "loser": "govt",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Houthis seize strategic mountain overlooking Yemen’s Taiz, raise fears of advance into city",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.45,
+  "status": "pending",
+  "extractedAt": "2026-12-24T15:46:27.566Z"
+ },
+ {
+  "id": "a1dccbf9b22ff0c5-none",
+  "articleId": "a1dccbf9b22ff0c5",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "60b79b04df0535f2-none",
+  "articleId": "60b79b04df0535f2",
+  "conflict": "sudan",
+  "status": "none"
+ },
+ {
+  "id": "01acab4c0586d9ff-0",
+  "articleId": "01acab4c0586d9ff",
+  "conflict": "yemen",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTU0yZ1hlN0Z6NU9iWHh4U2VVV2pnMzQwUmkwRGZnU0t5aUdPLVZmZVR2bFFTbVE4RzhCUDFOaEdmSlVIUnR3QjFGMjlnSXJyVElzNTdpRFY0NHFETF9NM3puSk1wX0JqUnJHeEVxUk1ia2xtb0l1Z1RTSXRSS2t1Umh6ZVZOb1dQSExwUVlxZTJjY1VWVEgteC0yOHFyZExKcmFGNXBrSUlCVG9nM1piTjIxeGEwM01WaUxUTGFRMFV5NU0?oc=5",
+  "outlet": "ClashReport",
+  "publishedAt": "2026-12-24T17:51:00.000Z",
+  "title": "Houthis Seize Mount al-Arous Overlooking Yemen’s Besieged City of Taiz",
+  "place": "Mount al-Arous",
+  "adminHint": "Taiz",
+  "gainer": "houthis",
+  "loser": "govt",
+  "kind": "capture",
+  "claimedBy": "unclear",
+  "quote": "Houthis Seize Mount al-Arous Overlooking Yemen’s Besieged City of Taiz",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.5,
+  "status": "pending",
+  "extractedAt": "2026-12-24T18:16:23.287Z"
+ },
+ {
+  "id": "ef42264bc9a3ba43-none",
+  "articleId": "ef42264bc9a3ba43",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "f207122e7b5d57e6-none",
+  "articleId": "f207122e7b5d57e6",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "1e6fc5903403be54-none",
+  "articleId": "1e6fc5903403be54",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "9cd83b989e2730d3-none",
+  "articleId": "9cd83b989e2730d3",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "a87490936b6c24af-none",
+  "articleId": "a87490936b6c24af",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "e5be71ba30101aa8-none",
+  "articleId": "e5be71ba30101aa8",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "4fd2f2cb9e081324-none",
+  "articleId": "4fd2f2cb9e081324",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "86ed4cd51e5c7e0e-none",
+  "articleId": "86ed4cd51e5c7e0e",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "e30c000a21adba4e-none",
+  "articleId": "e30c000a21adba4e",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "42faa048c2caf9fa-none",
+  "articleId": "42faa048c2caf9fa",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "8085a697af54fd6e-none",
+  "articleId": "8085a697af54fd6e",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "8205e9c71c26c653-none",
+  "articleId": "8205e9c71c26c653",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "e99443a895847d43-none",
+  "articleId": "e99443a895847d43",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "0b7f721269fd8cb4-none",
+  "articleId": "0b7f721269fd8cb4",
+  "conflict": "ukraine",
+  "status": "none"
+ },
+ {
+  "id": "6b4743e468270cdc-none",
+  "articleId": "6b4743e468270cdc",
+  "conflict": "drc",
+  "status": "none"
+ },
+ {
+  "id": "586f764f6d0168ed-none",
+  "articleId": "586f764f6d0168ed",
+  "conflict": "yemen",
+  "status": "none"
+ },
+ {
+  "id": "bf294a6b09a99414-0",
+  "articleId": "bf294a6b09a99414",
+  "conflict": "sudan",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9Kd3dQOE02cUZISlpiRUVFQy1mWWhOUVVxRHEtT0JFMmJlNklaU3ZUQXQ5LXVyMDVVQlhkMWRPZTBIWGVPd0hQSlMxRE1WRHk0YlB1d1pvTlJpMFB2bDJweXFzSnlTQ05oTGQ1V2RB?oc=5",
+  "outlet": "DNE Africa",
+  "publishedAt": "2026-12-25T22:43:13.000Z",
+  "title": "Sudan’s army and RSF militia both claim control of Gallabat",
+  "place": "Gallabat",
+  "adminHint": null,
+  "gainer": null,
+  "loser": null,
+  "kind": "contested",
+  "claimedBy": "unclear",
+  "quote": "Sudan's army and RSF militia both claim control of Gallabat",
+  "voice": "reported",
+  "wire": null,
+  "confidence": 0.6,
+  "status": "pending",
+  "extractedAt": "2026-12-25T23:01:52.663Z"
+ },
+ {
+  "id": "694e97b8de19ed5d-none",
+  "articleId": "694e97b8de19ed5d",
+  "conflict": "lakechad",
+  "status": "none"
+ },
+ {
+  "id": "ab72105c1c8dcb6a-none",
+  "articleId": "ab72105c1c8dcb6a",
+  "conflict": "lakechad",
+  "status": "none"
+ },
+ {
+  "id": "f9f035338b70c258-none",
+  "articleId": "f9f035338b70c258",
+  "conflict": "somalia",
+  "status": "none"
+ },
+ {
+  "id": "05202d0149e26c97-none",
+  "articleId": "05202d0149e26c97",
+  "conflict": "lakechad",
+  "status": "none"
+ },
+ {
+  "id": "40897dc81f3d92a5-none",
+  "articleId": "40897dc81f3d92a5",
+  "conflict": "lakechad",
+  "status": "none"
+ }
+]
