@@ -1,0 +1,45 @@
+{
+ "updated": "2027-01-02T17:08:35Z",
+ "launches": [
+  {
+   "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+   "rocket": "Falcon 9",
+   "mission": "Amazon Leo (LF-05)",
+   "site": "Cape Canaveral SFS, FL, USA",
+   "time": "2027-01-07T23:59:00Z",
+   "url": ""
+  },
+  {
+   "name": "Falcon 9 Block 5 | USSF-494",
+   "rocket": "Falcon 9",
+   "mission": "USSF-494",
+   "site": "Vandenberg SFB, CA, USA",
+   "time": "2027-01-08T23:02:00Z",
+   "url": ""
+  },
+  {
+   "name": "Falcon 9 Block 5 | USSF-xxx (\"R-10\")",
+   "rocket": "Falcon 9",
+   "mission": "USSF-xxx (\"R-10\")",
+   "site": "Vandenberg SFB, CA, USA",
+   "time": "2027-01-10T02:45:00Z",
+   "url": ""
+  },
+  {
+   "name": "H3-30 | IGS Optical Time Diversification 1",
+   "rocket": "H3-30",
+   "mission": "IGS Optical Time Diversification 1",
+   "site": "Tanegashima Space Center, Japan",
+   "time": "2027-01-10T23:00:00Z",
+   "url": ""
+  },
+  {
+   "name": "Falcon 9 Block 5 | NROL-159",
+   "rocket": "Falcon 9",
+   "mission": "NROL-159",
+   "site": "Vandenberg SFB, CA, USA",
+   "time": "2027-01-12T18:20:00Z",
+   "url": ""
+  }
+ ]
+}
